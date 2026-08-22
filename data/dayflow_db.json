@@ -139,6 +139,62 @@
         "unpaid": 0
       },
       "createdAt": "2026-08-22T06:42:19.225Z"
+    },
+    {
+      "id": "usr_1787389497164_4nmgi",
+      "employeeId": "EMP-1994",
+      "name": "mouni",
+      "email": "mouni@gmail.com",
+      "passwordHash": "$2b$10$Y1F7vF7mV0HpO0ddWxrMBejnW.WXnKTIAuobMIis7jC3bllfk2Am6",
+      "role": "employee",
+      "emailVerified": true,
+      "profilePicture": "https://images.unsplash.com/photo-1500014280631?w=400&auto=format&fit=crop&q=80",
+      "phone": "+91 98765 43210",
+      "address": "Bengaluru, Karnataka",
+      "department": "Engineering",
+      "designation": "Software Engineer",
+      "joiningDate": "2026-08-22",
+      "employmentStatus": "Active",
+      "emergencyContact": {
+        "name": "Primary Contact",
+        "relationship": "Family",
+        "phone": "+91 98765 00001"
+      },
+      "leaveBalances": {
+        "paid": 15,
+        "sick": 10,
+        "casual": 6,
+        "unpaid": 0
+      },
+      "createdAt": "2026-08-22T09:04:57.164Z"
+    },
+    {
+      "id": "usr_1787391142365_vi741",
+      "employeeId": "EMP-2049",
+      "name": "admin",
+      "email": "admin@gmail.com",
+      "passwordHash": "$2b$10$Bq94JJaslCMKCS5Ivbh4luQQ7jQp/V5f0A5iu2jh/3fe5LJLGwpEi",
+      "role": "admin",
+      "emailVerified": true,
+      "profilePicture": "https://images.unsplash.com/photo-1500015192465?w=400&auto=format&fit=crop&q=80",
+      "phone": "+91 98765 43210",
+      "address": "Bengaluru, Karnataka",
+      "department": "Engineering",
+      "designation": " admin",
+      "joiningDate": "2026-08-22",
+      "employmentStatus": "Active",
+      "emergencyContact": {
+        "name": "Primary Contact",
+        "relationship": "Family",
+        "phone": "+91 98765 00001"
+      },
+      "leaveBalances": {
+        "paid": 15,
+        "sick": 10,
+        "casual": 6,
+        "unpaid": 0
+      },
+      "createdAt": "2026-08-22T09:32:22.365Z"
     }
   ],
   "attendance": [
@@ -175,32 +231,6 @@
     }
   ],
   "payroll": [
-    {
-      "id": "pay_1787378854952",
-      "userId": "usr_1787378854952_g3bfp",
-      "employeeId": "EMP-3247",
-      "employeeName": "mouni",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "basicSalary": 65000,
-      "allowances": {
-        "housing": 26000,
-        "transport": 4000,
-        "medical": 3000,
-        "bonus": 5000
-      },
-      "deductions": {
-        "tax": 6500,
-        "healthInsurance": 1500,
-        "providentFund": 3600,
-        "other": 200
-      },
-      "netSalary": 91200,
-      "payPeriod": "Current Period",
-      "status": "Paid",
-      "bankAccount": "HDFC •••• 2465",
-      "updatedAt": "2026-08-22T06:07:34.953Z"
-    },
     {
       "id": "pay_1787380601505",
       "userId": "usr_1787380601505_l0w5h",
@@ -278,9 +308,81 @@
       "status": "Paid",
       "bankAccount": "HDFC •••• 4946",
       "updatedAt": "2026-08-22T06:42:19.225Z"
+    },
+    {
+      "id": "pay_1787389497164",
+      "userId": "usr_1787389497164_4nmgi",
+      "employeeId": "EMP-1994",
+      "employeeName": "mouni",
+      "department": "Engineering",
+      "designation": "Software Engineer",
+      "basicSalary": 65000,
+      "allowances": {
+        "housing": 26000,
+        "transport": 4000,
+        "medical": 3000,
+        "bonus": 5000
+      },
+      "deductions": {
+        "tax": 6500,
+        "healthInsurance": 1500,
+        "providentFund": 3600,
+        "other": 200
+      },
+      "netSalary": 91200,
+      "payPeriod": "Current Period",
+      "status": "Paid",
+      "bankAccount": "HDFC •••• 1279",
+      "updatedAt": "2026-08-22T09:04:57.165Z"
+    },
+    {
+      "id": "pay_1787391142366",
+      "userId": "usr_1787391142365_vi741",
+      "employeeId": "EMP-2049",
+      "employeeName": "admin",
+      "department": "Engineering",
+      "designation": " admin",
+      "basicSalary": 85000,
+      "allowances": {
+        "housing": 34000,
+        "transport": 4000,
+        "medical": 3000,
+        "bonus": 5000
+      },
+      "deductions": {
+        "tax": 8500,
+        "healthInsurance": 1500,
+        "providentFund": 3600,
+        "other": 200
+      },
+      "netSalary": 117200,
+      "payPeriod": "Current Period",
+      "status": "Paid",
+      "bankAccount": "HDFC •••• 8712",
+      "updatedAt": "2026-08-22T09:32:22.366Z"
     }
   ],
   "notifications": [
+    {
+      "id": "notif_1787391142366",
+      "userId": "usr_1787391142365_vi741",
+      "title": "Welcome to Dayflow!",
+      "message": "Welcome aboard admin. Your employee ID is EMP-2049.",
+      "type": "system",
+      "link": "/profile",
+      "isRead": false,
+      "createdAt": "2026-08-22T09:32:22.366Z"
+    },
+    {
+      "id": "notif_1787389497165",
+      "userId": "usr_1787389497164_4nmgi",
+      "title": "Welcome to Dayflow!",
+      "message": "Welcome aboard mouni. Your employee ID is EMP-1994.",
+      "type": "system",
+      "link": "/profile",
+      "isRead": false,
+      "createdAt": "2026-08-22T09:04:57.165Z"
+    },
     {
       "id": "notif_1787380939225",
       "userId": "usr_1787380939225_bt5p2",

@@ -186,8 +186,10 @@ export const createEmployee = async (req: AuthenticatedRequest, res: Response) =
     const empCount = db.getUsers().length;
     const employeeId = `EMP-${1000 + empCount + 1}`;
 
+    const accountRole = role === 'admin' ? 'admin' : 'employee';
+    const defaultPassword = accountRole === 'admin' ? 'admin123' : 'employee123';
     const salt = bcrypt.genSaltSync(10);
-    const passwordHash = bcrypt.hashSync(password || 'employee123', salt);
+    const passwordHash = bcrypt.hashSync(password || defaultPassword, salt);
 
     const newUser: IUser = {
       id: `usr_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
@@ -195,7 +197,7 @@ export const createEmployee = async (req: AuthenticatedRequest, res: Response) =
       name,
       email: email.toLowerCase(),
       passwordHash,
-      role: role === 'admin' ? 'admin' : 'employee',
+      role: accountRole,
       emailVerified: true,
       profilePicture: `https://images.unsplash.com/photo-${1530000000000 + Math.floor(Math.random() * 50000000)}?w=400&auto=format&fit=crop&q=80`,
       phone: phone || '+91 98765 43210',
@@ -246,7 +248,7 @@ export const createEmployee = async (req: AuthenticatedRequest, res: Response) =
     const { passwordHash: _, ...safeUser } = newUser;
     return res.status(201).json({
       success: true,
-      message: 'Employee created successfully.',
+      message: `${accountRole === 'admin' ? 'Admin' : 'Employee'} created successfully.`,
       employee: safeUser
     });
   } catch (error) {

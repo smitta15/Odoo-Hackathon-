@@ -127,7 +127,7 @@ export const EmployeesPage: React.FC<EmployeesPageProps> = ({ onSelectEmployee, 
       await api.createEmployee(newEmpData);
       sessionStorage.setItem('dayflow_pending_login', JSON.stringify({
         email: newEmpData.email,
-        password: newEmpData.password || 'employee123'
+        password: newEmpData.password || (newEmpData.role === 'admin' ? 'admin123' : 'employee123')
       }));
       setShowAddModal(false);
       logout();
@@ -433,8 +433,8 @@ export const EmployeesPage: React.FC<EmployeesPageProps> = ({ onSelectEmployee, 
       <Modal
         isOpen={showAddModal}
         onClose={() => setShowAddModal(false)}
-        title="Add New Employee"
-        subtitle="Register employee profile and assign system credentials"
+        title={newEmpData.role === 'admin' ? 'Add New Admin' : 'Add New Employee'}
+        subtitle="Register profile and assign system credentials"
         maxWidth="lg"
       >
         <form onSubmit={handleCreateEmployee} className="space-y-4 text-xs">
@@ -525,7 +525,7 @@ export const EmployeesPage: React.FC<EmployeesPageProps> = ({ onSelectEmployee, 
                 type={showAddPassword ? 'text' : 'password'}
                 value={newEmpData.password}
                 onChange={(e) => setNewEmpData({ ...newEmpData, password: e.target.value })}
-                placeholder="Defaults to employee123 if left blank"
+                placeholder={`Defaults to ${newEmpData.role === 'admin' ? 'admin123' : 'employee123'} if left blank`}
                 className="w-full pl-3 pr-9 py-2 rounded-xl border border-slate-200"
               />
               <button
@@ -538,7 +538,9 @@ export const EmployeesPage: React.FC<EmployeesPageProps> = ({ onSelectEmployee, 
                 {showAddPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
               </button>
             </div>
-            <p className="text-[10px] text-slate-400 mt-1">Leave empty to use standard default password (employee123).</p>
+            <p className="text-[10px] text-slate-400 mt-1">
+              Leave empty to use the standard default password ({newEmpData.role === 'admin' ? 'admin123' : 'employee123'}).
+            </p>
           </div>
 
           <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
@@ -555,7 +557,7 @@ export const EmployeesPage: React.FC<EmployeesPageProps> = ({ onSelectEmployee, 
               id="btn-submit-add-emp-modal"
               className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-xs cursor-pointer"
             >
-              Save Employee
+              {newEmpData.role === 'admin' ? 'Save Admin' : 'Save Employee'}
             </button>
           </div>
         </form>

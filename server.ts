@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
@@ -8,10 +9,11 @@ import leaveRoutes from './server/routes/leaveRoutes';
 import payrollRoutes from './server/routes/payrollRoutes';
 import notificationRoutes from './server/routes/notificationRoutes';
 import reportsRoutes from './server/routes/reportsRoutes';
+import documentRoutes from './server/routes/documentRoutes';
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT || 3000);
 
   // Global middleware
   app.use(express.json({ limit: '10mb' }));
@@ -35,6 +37,7 @@ async function startServer() {
   app.use('/api/payroll', payrollRoutes);
   app.use('/api/notifications', notificationRoutes);
   app.use('/api/reports', reportsRoutes);
+  app.use('/api/documents', documentRoutes);
 
   // Vite development middleware or static production serving
   if (process.env.NODE_ENV !== 'production') {

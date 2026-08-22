@@ -107,6 +107,7 @@ export interface DocumentItem {
   category: 'Contract' | 'Tax' | 'Identification' | 'Certificate' | 'Policy';
   fileName: string;
   fileSize: string;
+  filePath?: string;
   uploadedAt: string;
   status: 'Verified' | 'Pending Review';
 }

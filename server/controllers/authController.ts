@@ -28,6 +28,8 @@ export const signup = async (req: Request, res: Response) => {
       });
     }
 
+    const accountRole = role === 'admin' ? 'admin' : 'employee';
+
     const existingUser = db.getUserByEmail(email);
     if (existingUser) {
       return res.status(409).json({
@@ -49,13 +51,13 @@ export const signup = async (req: Request, res: Response) => {
       name: name.trim(),
       email: email.trim().toLowerCase(),
       passwordHash,
-      role: role === 'admin' ? 'admin' : 'employee',
+      role: accountRole,
       emailVerified: true, // Auto-verified for seamless demo
       profilePicture: `https://images.unsplash.com/photo-${1500000000000 + Math.floor(Math.random() * 50000000)}?w=400&auto=format&fit=crop&q=80`,
       phone: phone || '+91 98765 43210',
       address: address || 'Bengaluru, Karnataka',
       department: department || 'Engineering',
-      designation: designation || (role === 'admin' ? 'HR Specialist' : 'Software Engineer'),
+      designation: designation || (accountRole === 'admin' ? 'HR Specialist' : 'Software Engineer'),
       joiningDate: new Date().toISOString().split('T')[0],
       employmentStatus: 'Active',
       emergencyContact: {
