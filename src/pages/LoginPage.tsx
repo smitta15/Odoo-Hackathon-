@@ -1,18 +1,5 @@
 import React, { useState } from 'react';
-import {
-  ShieldCheck,
-  Briefcase,
-  Lock,
-  Mail,
-  User,
-  ArrowRight,
-  Sparkles,
-  AlertCircle,
-  Building2,
-  CheckCircle2,
-  Eye,
-  EyeOff
-} from 'lucide-react';
+import { Mail, User, ArrowRight, Sparkles, CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export const LoginPage: React.FC = () => {
@@ -22,16 +9,13 @@ export const LoginPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  // Password Visibility State
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [showSignupPassword, setShowSignupPassword] = useState(false);
   const [showSignupConfirmPassword, setShowSignupConfirmPassword] = useState(false);
 
-  // Sign In Form State
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
 
-  // Sign Up Form State
   const [signupData, setSignupData] = useState({
     employeeId: '',
     name: '',
@@ -40,9 +24,7 @@ export const LoginPage: React.FC = () => {
     confirmPassword: '',
     role: 'employee',
     department: 'Engineering',
-    designation: 'Software Engineer',
-    phone: '',
-    address: ''
+    designation: 'Software Engineer'
   });
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
@@ -52,7 +34,7 @@ export const LoginPage: React.FC = () => {
     try {
       await login(loginEmail, loginPassword);
     } catch (err: any) {
-      setError(err.message || 'Login failed. Please check your credentials.');
+      setError(err?.message || 'Login failed');
     } finally {
       setLoading(false);
     }
@@ -71,299 +53,194 @@ export const LoginPage: React.FC = () => {
     setLoading(true);
     try {
       await signup(signupData);
-      setSuccessMsg('Account created successfully! Redirecting...');
+      setSuccessMsg('Account created successfully!');
     } catch (err: any) {
-      setError(err.message || 'Registration failed. Please try again.');
+      setError(err?.message || 'Registration failed');
     } finally {
       setLoading(false);
     }
   };
 
-  return (
-    <div className="min-h-screen bg-slate-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      {/* Container */}
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-600 text-white font-black text-2xl shadow-md mb-3">
-          D
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          Dayflow HRMS
-        </h1>
-        <p className="mt-1 text-sm text-slate-600 font-medium">
-          "Every workday, perfectly aligned."
-        </p>
-      </div>
+  const signInImage = 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=7c7d2f0b2a9f1f3b1f4b2d5f6f7a8e9a';
+  const registerImage = 'https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=2c8a2d3d9f6b4f6a5a6e7a8b9c0d1e2f';
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">
-        {/* Main Auth Card */}
-        <div className="bg-white py-8 px-6 sm:px-10 shadow-lg rounded-2xl border border-slate-200/80">
-          {/* Tab Switcher */}
-          <div className="flex border-b border-slate-200 mb-6">
-            <button
-              id="tab-sign-in"
-              onClick={() => {
-                setIsSignUp(false);
-                setError(null);
-              }}
-              className={`pb-3 font-semibold text-sm transition-colors border-b-2 flex-1 text-center cursor-pointer ${
-                !isSignUp
-                  ? 'border-indigo-600 text-indigo-600'
-                  : 'border-transparent text-slate-400 hover:text-slate-700'
-              }`}
-            >
-              Sign In to Account
-            </button>
-            <button
-              id="tab-sign-up"
-              onClick={() => {
-                setIsSignUp(true);
-                setError(null);
-              }}
-              className={`pb-3 font-semibold text-sm transition-colors border-b-2 flex-1 text-center cursor-pointer ${
-                isSignUp
-                  ? 'border-indigo-600 text-indigo-600'
-                  : 'border-transparent text-slate-400 hover:text-slate-700'
-              }`}
-            >
-              Register New Employee
-            </button>
+  return (
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-6 relative overflow-hidden">
+      <div className="animated-bg" aria-hidden="true" />
+      <style>{`
+        .animated-bg{
+          position:absolute;
+          inset:0;
+          z-index:-20;
+          background: linear-gradient(120deg,#EEF2FF 0%, #E0F2FE 35%, #FCE7F3 100%);
+          background-size: 300% 300%;
+          filter: blur(48px);
+          opacity: 0.7;
+          animation: bgShift 12s ease infinite;
+        }
+
+        @keyframes bgShift{
+          0%{background-position:0% 50%}
+          50%{background-position:100% 50%}
+          100%{background-position:0% 50%}
+        }
+
+        .animated-blob{ position:absolute; width:420px; height:420px; border-radius:50%; filter:blur(40px); opacity:0.12; animation: blobMove 8s ease-in-out infinite; }
+        .blob-1{ background: #7C3AED; left:-120px; top:-80px; }
+        .blob-2{ background: #2563EB; right:-140px; bottom:-100px; animation-delay:2s }
+
+        @keyframes blobMove{
+          0%{transform:translateY(0) translateX(0)}
+          50%{transform:translateY(18px) translateX(12px)}
+          100%{transform:translateY(0) translateX(0)}
+        }
+      `}</style>
+      <div className="animated-blob blob-1" aria-hidden="true" />
+      <div className="animated-blob blob-2" aria-hidden="true" />
+      <div className="w-full max-w-5xl rounded-3xl bg-white shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+        {/* Left: Form panel */}
+        <div className="p-8 md:p-12">
+          <div className="mb-6">
+            <div className="text-sm text-slate-500">Dayflow</div>
+            <div className="mt-2">
+              <h3 className="text-2xl font-bold text-slate-900">{isSignUp ? 'Create your account' : 'Welcome back'}</h3>
+            </div>
           </div>
 
-          {error && (
-            <div className="mb-5 p-3 rounded-xl bg-rose-50 border border-rose-200 flex items-center gap-2 text-xs text-rose-700">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          {successMsg && (
-            <div className="mb-5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2 text-xs text-emerald-700">
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>{successMsg}</span>
-            </div>
-          )}
-
-          {!isSignUp ? (
-            /* Login Form */
-            <form onSubmit={handleLoginSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                  Work Email Address
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                    <Mail className="w-4 h-4" />
+          <div className="mt-4">
+            {!isSignUp ? (
+              <form onSubmit={handleLoginSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-xs text-slate-600 mb-1">Email</label>
+                  <div className="relative">
+                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                      <Mail className="h-4 w-4" />
+                    </div>
+                    <input
+                      id="login-email"
+                      type="email"
+                      required
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      placeholder="name@company.com"
+                      className="w-full pl-10 pr-3 py-2 border rounded-lg text-sm"
+                    />
                   </div>
-                  <input
-                    id="input-login-email"
-                    type="email"
-                    required
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder="e.g. admin@dayflow.com or alex.rivera@dayflow.com"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50/50 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
-                  />
                 </div>
-              </div>
 
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Password
-                  </label>
-                </div>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                    <Lock className="w-4 h-4" />
+                <div>
+                  <label className="block text-xs text-slate-600 mb-1">Password</label>
+                  <div className="relative">
+                    <input
+                      id="login-password"
+                      type={showLoginPassword ? 'text' : 'password'}
+                      required
+                      value={loginPassword}
+                      onChange={(e) => setLoginPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="w-full pr-10 pl-3 py-2 border rounded-lg text-sm"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowLoginPassword(!showLoginPassword)}
+                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500"
+                      aria-label="toggle password"
+                    >
+                      {showLoginPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
                   </div>
-                  <input
-                    id="input-login-password"
-                    type={showLoginPassword ? 'text' : 'password'}
-                    required
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50/50 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
-                  />
+                </div>
+
+                <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-center gap-2 text-slate-600">
+                    <div className="h-4 w-4 rounded border flex items-center justify-center text-indigo-600">
+                      <CheckCircle2 className="h-3 w-3" />
+                    </div>
+                    Secure access
+                  </div>
+                  <button type="button" className="text-sm text-indigo-600">Forgot?</button>
+                </div>
+
+                <div className="space-y-3">
+                  <button className="w-full rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white py-2 font-semibold" disabled={loading}>
+                    {loading ? 'Authenticating...' : 'Sign in'}
+                  </button>
+
                   <button
                     type="button"
-                    id="btn-toggle-login-password"
-                    onClick={() => setShowLoginPassword(!showLoginPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
-                    aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
+                    onClick={() => { setIsSignUp(true); setError(null); setSuccessMsg(null); }}
+                    className="w-full rounded-lg border border-indigo-600 text-indigo-600 hover:bg-indigo-50 py-2 font-semibold"
                   >
-                    {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    Register
                   </button>
                 </div>
-              </div>
-
-              <div className="pt-2">
-                <button
-                  id="btn-submit-login"
-                  type="submit"
-                  disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  {loading ? 'Authenticating...' : 'Sign In to Portal'}
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </form>
-          ) : (
-            /* Sign Up Form */
-            <form onSubmit={handleSignupSubmit} className="space-y-3.5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              </form>
+            ) : (
+              <form onSubmit={handleSignupSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
-                  <input
-                    id="input-signup-name"
-                    type="text"
-                    required
-                    value={signupData.name}
-                    onChange={(e) => setSignupData({ ...signupData, name: e.target.value })}
-                    placeholder="e.g. Jane Doe"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Employee ID</label>
-                  <div
-                    id="badge-signup-empid-autogen"
-                    className="w-full px-3 py-2 rounded-xl border border-dashed border-indigo-200 bg-indigo-50/70 text-xs flex items-center justify-between min-h-[38px]"
-                  >
-                    <span className="text-indigo-900 font-semibold font-mono text-[11px] flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                      Auto-Generated
-                    </span>
-                    <span className="text-[10px] text-indigo-500 font-mono font-medium">EMP-XXXX</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-[11px] text-slate-500 flex items-start gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-600 shrink-0 mt-0.5" />
-                <span>
-                  <strong>Employee ID:</strong> Automatically generated in sequence upon registration for identification and records.
-                </span>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Work Email Address *</label>
-                <input
-                  id="input-signup-email"
-                  type="email"
-                  required
-                  value={signupData.email}
-                  onChange={(e) => setSignupData({ ...signupData, email: e.target.value })}
-                  placeholder="jane.doe@dayflow.com"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Role Type *</label>
-                  <select
-                    id="select-signup-role"
-                    value={signupData.role}
-                    onChange={(e) => setSignupData({ ...signupData, role: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
-                  >
-                    <option value="employee">Employee</option>
-                    <option value="admin">HR / Admin</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Department</label>
-                  <select
-                    id="select-signup-dept"
-                    value={signupData.department}
-                    onChange={(e) => setSignupData({ ...signupData, department: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
-                  >
-                    <option value="Engineering">Engineering</option>
-                    <option value="Product & Design">Product & Design</option>
-                    <option value="Infrastructure & DevOps">Infrastructure & DevOps</option>
-                    <option value="Marketing & Growth">Marketing & Growth</option>
-                    <option value="Human Resources">Human Resources</option>
-                    <option value="Finance & Operations">Finance & Operations</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Job Designation</label>
-                <input
-                  id="input-signup-designation"
-                  type="text"
-                  value={signupData.designation}
-                  onChange={(e) => setSignupData({ ...signupData, designation: e.target.value })}
-                  placeholder="e.g. Frontend Engineer"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Password *</label>
+                  <label className="block text-xs text-slate-600 mb-1">Full name</label>
                   <div className="relative">
+                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                      <User className="h-4 w-4" />
+                    </div>
                     <input
-                      id="input-signup-password"
-                      type={showSignupPassword ? 'text' : 'password'}
+                      id="signup-name"
+                      type="text"
                       required
-                      value={signupData.password}
-                      onChange={(e) => setSignupData({ ...signupData, password: e.target.value })}
-                      placeholder="Min. 6 chars"
-                      className="w-full pl-3 pr-9 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                      value={signupData.name}
+                      onChange={(e) => setSignupData({ ...signupData, name: e.target.value })}
+                      placeholder="Jane Doe"
+                      className="w-full pl-10 pr-3 py-2 border rounded-lg text-sm"
                     />
-                    <button
-                      type="button"
-                      id="btn-toggle-signup-password"
-                      onClick={() => setShowSignupPassword(!showSignupPassword)}
-                      className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
-                      aria-label={showSignupPassword ? 'Hide password' : 'Show password'}
-                    >
-                      {showSignupPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
                   </div>
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Confirm Password *</label>
-                  <div className="relative">
-                    <input
-                      id="input-signup-confirm-pass"
-                      type={showSignupConfirmPassword ? 'text' : 'password'}
-                      required
-                      value={signupData.confirmPassword}
-                      onChange={(e) => setSignupData({ ...signupData, confirmPassword: e.target.value })}
-                      placeholder="Re-type password"
-                      className="w-full pl-3 pr-9 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
-                    />
-                    <button
-                      type="button"
-                      id="btn-toggle-signup-confirm-pass"
-                      onClick={() => setShowSignupConfirmPassword(!showSignupConfirmPassword)}
-                      className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
-                      aria-label={showSignupConfirmPassword ? 'Hide password' : 'Show password'}
-                    >
-                      {showSignupConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
-              </div>
 
-              <div className="pt-3">
-                <button
-                  id="btn-submit-signup"
-                  type="submit"
-                  disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  {loading ? 'Creating Account...' : 'Complete Registration'}
-                </button>
-              </div>
-            </form>
-          )}
+                <div>
+                  <label className="block text-xs text-slate-600 mb-1">Employee ID</label>
+                  <input id="signup-empid" type="text" readOnly value={signupData.employeeId || 'Auto-generated'} className="w-full pr-3 py-2 border rounded-lg text-sm bg-slate-50" />
+                </div>
+
+                <div>
+                  <label className="block text-xs text-slate-600 mb-1">Work email</label>
+                  <input id="signup-email" type="email" required value={signupData.email} onChange={(e) => setSignupData({ ...signupData, email: e.target.value })} placeholder="jane.doe@dayflow.com" className="w-full pr-3 py-2 border rounded-lg text-sm" />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs text-slate-600 mb-1">Password</label>
+                    <input id="signup-password" type={showSignupPassword ? 'text' : 'password'} required value={signupData.password} onChange={(e) => setSignupData({ ...signupData, password: e.target.value })} placeholder="Min. 6 chars" className="w-full pr-3 py-2 border rounded-lg text-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-slate-600 mb-1">Confirm</label>
+                    <input id="signup-confirm" type={showSignupConfirmPassword ? 'text' : 'password'} required value={signupData.confirmPassword} onChange={(e) => setSignupData({ ...signupData, confirmPassword: e.target.value })} placeholder="Re-type password" className="w-full pr-3 py-2 border rounded-lg text-sm" />
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <button className="w-full rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white py-2 font-semibold" disabled={loading}>
+                    {loading ? 'Creating...' : 'Register'}
+                  </button>
+
+                  <button type="button" onClick={() => { setIsSignUp(false); setError(null); setSuccessMsg(null); }} className="w-full rounded-lg border border-indigo-600 text-indigo-600 hover:bg-indigo-50 py-2 font-semibold">
+                    Sign in
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* simplified: top tabs control Sign In / Register; no extra footer links */}
+          </div>
+        </div>
+
+        {/* Right: illustrative panel */}
+            <div className="hidden md:flex items-center justify-center bg-gradient-to-br from-gray-50 to-white p-6">
+          <div className="rounded-2xl overflow-hidden w-full max-w-lg shadow-inner">
+            <div className="p-4 bg-white">
+              <h4 className="text-lg font-semibold">{isSignUp ? 'Get started' : 'Collaborative teams'}</h4>
+              <p className="text-sm text-slate-600 mt-1">{isSignUp ? 'Create your employee profile and join your team.' : 'Visualize team activity and stay aligned with a simple, shared view.'}</p>
+            </div>
+            <img src={isSignUp ? registerImage : signInImage} alt={isSignUp ? 'onboarding' : 'team'} className="w-full h-80 object-cover" />
+          </div>
         </div>
       </div>
     </div>
