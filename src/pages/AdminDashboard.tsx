@@ -124,12 +124,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
       await api.createEmployee(newEmpData);
       sessionStorage.setItem('dayflow_pending_login', JSON.stringify({
         email: newEmpData.email,
-        password: newEmpData.password || 'employee123'
+        password: newEmpData.password || (newEmpData.role === 'admin' ? 'admin123' : 'employee123')
       }));
       setShowAddEmpModal(false);
       logout();
     } catch (err: any) {
-      alert(err.message || 'Failed to create employee');
+      alert(err.message || 'Failed to create account');
     }
   };
 
@@ -536,12 +536,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
         </div>
       </Modal>
 
-      {/* Add Employee Modal */}
+      {/* Add Account Modal */}
       <Modal
         isOpen={showAddEmpModal}
         onClose={() => setShowAddEmpModal(false)}
-        title="Add New Employee"
-        subtitle="Register employee profile and automatically configure salary structure"
+        title={newEmpData.role === 'admin' ? 'Add New Admin' : 'Add New Employee'}
+        subtitle={`Register ${newEmpData.role === 'admin' ? 'admin' : 'employee'} profile and automatically configure salary structure`}
         maxWidth="lg"
       >
         <form onSubmit={handleCreateEmployee} className="space-y-4 text-xs">
@@ -641,7 +641,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
               id="btn-submit-add-emp"
               className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-xs cursor-pointer"
             >
-              Add Employee
+              {newEmpData.role === 'admin' ? 'Add Admin' : 'Add Employee'}
             </button>
           </div>
         </form>

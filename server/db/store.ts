@@ -109,9 +109,10 @@ export interface IDocument {
   userId: string;
   employeeId: string;
   title: string;
-  category: 'Contract' | 'Tax' | 'Identification' | 'Certificate' | 'Policy';
+  category: 'Contract' | 'Tax' | 'Identification' | 'Certificate' | 'Policy' | 'Benefits' | 'Compliance' | 'Payroll';
   fileName: string;
   fileSize: string;
+  filePath: string;
   uploadedAt: string;
   status: 'Verified' | 'Pending Review';
 }
@@ -380,6 +381,18 @@ class Store {
     this.data.documents.unshift(doc);
     this.save();
     return doc;
+  }
+
+  getDocuments(): IDocument[] {
+    return this.data.documents;
+  }
+
+  deleteDocument(id: string): IDocument | null {
+    const index = this.data.documents.findIndex(d => d.id === id);
+    if (index === -1) return null;
+    const [document] = this.data.documents.splice(index, 1);
+    this.save();
+    return document;
   }
 
   resetToDefaults() {

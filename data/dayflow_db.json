@@ -5,20 +5,20 @@
       "employeeId": "EMP-1001",
       "name": "HR Administrator",
       "email": "admin@dayflow.com",
-      "passwordHash": "$2b$10$4YKVlsQvLDJXUj6tZv.HT.7sjOsHIvjtXqdxKRxFRWp1Hf4q9.e66",
+      "passwordHash": "$2b$10$aoXSWHgrZb3UXQGdJf86.OpM8t3wo8TLptkutAdgD.jDNdH7A6pk2",
       "role": "admin",
       "emailVerified": true,
       "profilePicture": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80",
-      "phone": "+1 (555) 234-8901",
-      "address": "Corporate Headquarters, San Francisco, CA",
+      "phone": "+91 98765 43210",
+      "address": "Block 2A, Embassy TechVillage, Outer Ring Road, Bengaluru, Karnataka 560103",
       "department": "Human Resources",
       "designation": "HR Administrator",
-      "joiningDate": "2026-01-01",
+      "joiningDate": "2026-08-22",
       "employmentStatus": "Active",
       "emergencyContact": {
         "name": "Emergency Contact",
         "relationship": "Primary",
-        "phone": "+1 (555) 000-0000"
+        "phone": "+91 98765 00000"
       },
       "leaveBalances": {
         "paid": 20,
@@ -26,49 +26,21 @@
         "casual": 6,
         "unpaid": 0
       },
-      "createdAt": "2026-01-01T00:00:00.000Z"
+      "createdAt": "2026-08-22T09:34:51.882Z"
     },
     {
-      "id": "usr_1787379491841_otz8q",
-      "employeeId": "EMP-4572",
-      "name": "sujana",
-      "email": "sujana@gmail.com",
-      "passwordHash": "$2b$10$5s8CEAS5uC1KZucSmpfm6OQOZaFELoErV8qwJVNlPvRdCfGmbs2ya",
-      "role": "employee",
+      "id": "usr_1787391511432_mqmr0",
+      "employeeId": "EMP-3420",
+      "name": "admin",
+      "email": "admin@gmail.com",
+      "passwordHash": "$2b$10$ZOKWRwgZhHg1i.5tRm7L7eTtX.qDJ.K67QPR/VlwtEYBinz8oWHMm",
+      "role": "admin",
       "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop&q=80",
+      "profilePicture": "https://images.unsplash.com/photo-1500041522557?w=400&auto=format&fit=crop&q=80",
       "phone": "+91 98765 43210",
       "address": "Bengaluru, Karnataka",
       "department": "Engineering",
-      "designation": "Software Engineer",
-      "joiningDate": "2026-08-22",
-      "employmentStatus": "Active",
-      "emergencyContact": {
-        "name": "Primary Contact",
-        "phone": "+91 98765 00001",
-        "relationship": "Family"
-      },
-      "leaveBalances": {
-        "paid": 15,
-        "sick": 10,
-        "casual": 6,
-        "unpaid": 0
-      },
-      "createdAt": "2026-08-22T06:18:11.841Z"
-    },
-    {
-      "id": "usr_1787382566888_tkgwv",
-      "employeeId": "EMP-9393",
-      "name": "suji",
-      "email": "haii@gmail.com",
-      "passwordHash": "$2b$10$a8oiO6t5L2J6j9YAj9FMvuaMk0R6lyv1BFa5Fk6uNApMcLDQyEFE.",
-      "role": "employee",
-      "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500020020230?w=400&auto=format&fit=crop&q=80",
-      "phone": "+91 98765 43210",
-      "address": "Bengaluru, Karnataka",
-      "department": "Engineering",
-      "designation": "Software Engineer",
+      "designation": " admin",
       "joiningDate": "2026-08-22",
       "employmentStatus": "Active",
       "emergencyContact": {
@@ -82,427 +54,49 @@
         "casual": 6,
         "unpaid": 0
       },
-      "createdAt": "2026-08-22T07:09:26.888Z"
-    },
-    {
-      "id": "usr_1787382620208_knptg",
-      "employeeId": "EMP-5803",
-      "name": "mo",
-      "email": "mo@gmail.com",
-      "passwordHash": "$2b$10$8zso2gkiSGPFH71/ebk0v.EhEL/Vy3WsaPfoyq3h1LihsDnQ3efpu",
-      "role": "employee",
-      "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500026468930?w=400&auto=format&fit=crop&q=80",
-      "phone": "+91 98765 43210",
-      "address": "Bengaluru, Karnataka",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "joiningDate": "2026-08-22",
-      "employmentStatus": "Active",
-      "emergencyContact": {
-        "name": "Primary Contact",
-        "relationship": "Family",
-        "phone": "+91 98765 00001"
-      },
-      "leaveBalances": {
-        "paid": 15,
-        "sick": 10,
-        "casual": 6,
-        "unpaid": 0
-      },
-      "createdAt": "2026-08-22T07:10:20.208Z"
-    },
-    {
-      "id": "usr_1787382766310_er52n",
-      "employeeId": "EMP-3022",
-      "name": "haiii",
-      "email": "haiii@gmail.com",
-      "passwordHash": "$2b$10$e.A5q82C1S1nY8YentFCludpfBXfZyi7ic61IAhBtpf/TTQzbMGtq",
-      "role": "employee",
-      "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500043903784?w=400&auto=format&fit=crop&q=80",
-      "phone": "+91 98765 43210",
-      "address": "Bengaluru, Karnataka",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "joiningDate": "2026-08-22",
-      "employmentStatus": "Active",
-      "emergencyContact": {
-        "name": "Primary Contact",
-        "relationship": "Family",
-        "phone": "+91 98765 00001"
-      },
-      "leaveBalances": {
-        "paid": 15,
-        "sick": 10,
-        "casual": 6,
-        "unpaid": 0
-      },
-      "createdAt": "2026-08-22T06:42:19.225Z"
-    },
-    {
-      "id": "usr_1787382726482_vhg2j",
-      "employeeId": "EMP-6956",
-      "name": "suj",
-      "email": "suj@gmail.com",
-      "passwordHash": "$2b$10$WNUs0Bl1U3YMua.CZh4OrucrDzNXmeKYVZ7g9cfD7F/8quhLG2Cvi",
-      "role": "employee",
-      "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500005429026?w=400&auto=format&fit=crop&q=80",
-      "phone": "+91 98765 43210",
-      "address": "Bengaluru, Karnataka",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "joiningDate": "2026-08-22",
-      "employmentStatus": "Active",
-      "emergencyContact": {
-        "name": "Primary Contact",
-        "relationship": "Family",
-        "phone": "+91 98765 00001"
-      },
-      "leaveBalances": {
-        "paid": 15,
-        "sick": 10,
-        "casual": 6,
-        "unpaid": 0
-      },
-      "createdAt": "2026-08-22T07:12:06.482Z"
-    },
-    {
-      "id": "usr_1787384558908_cgf6e",
-      "employeeId": "EMP-3371",
-      "name": "jan",
-      "email": "jan@gmail.com",
-      "passwordHash": "$2b$10$MmzxCzCOck5HYj36xfxKqOtMshTmgH7tWDRVrf8/C0xnEgZ5LZD82",
-      "role": "employee",
-      "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500033376489?w=400&auto=format&fit=crop&q=80",
-      "phone": "+91 98765 43210",
-      "address": "Bengaluru, Karnataka",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "joiningDate": "2026-08-22",
-      "employmentStatus": "Active",
-      "emergencyContact": {
-        "name": "Primary Contact",
-        "relationship": "Family",
-        "phone": "+91 98765 00001"
-      },
-      "leaveBalances": {
-        "paid": 15,
-        "sick": 10,
-        "casual": 6,
-        "unpaid": 0
-      },
-      "createdAt": "2026-08-22T07:42:38.908Z"
-    }
-  ],
-  "attendance": [
-    {
-      "id": "att_1787382961536",
-      "userId": "usr_1787382726482_vhg2j",
-      "employeeId": "EMP-6956",
-      "employeeName": "suj",
-      "department": "Engineering",
-      "date": "2026-08-22",
-      "checkIn": "12:46:01",
-      "checkOut": null,
-      "workingHours": 0,
-      "status": "Late",
-      "notes": "Checked in after 09:30 AM",
-      "createdAt": "2026-08-22T07:16:01.536Z"
-    },
-    {
-      "id": "usr_1787382987968_9dxdf",
-      "employeeId": "EMP-7767",
-      "name": "de",
-      "email": "de@gmail.com",
-      "passwordHash": "$2b$10$8AEHSZQDYsKpLkDT73c9tOjmP9Q66E6effuHBu.6oENZvEOPZ7FyK",
-      "role": "employee",
-      "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500004120979?w=400&auto=format&fit=crop&q=80",
-      "phone": "+91 98765 43210",
-      "address": "Bengaluru, Karnataka",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "joiningDate": "2026-08-22",
-      "employmentStatus": "Active",
-      "emergencyContact": {
-        "name": "Primary Contact",
-        "relationship": "Family",
-        "phone": "+91 98765 00001"
-      },
-      "leaveBalances": {
-        "paid": 15,
-        "sick": 10,
-        "casual": 6,
-        "unpaid": 0
-      },
-      "createdAt": "2026-08-22T07:16:27.968Z"
-    },
-    {
-      "id": "usr_1787383035836_4abfs",
-      "employeeId": "EMP-2073",
-      "name": "jane",
-      "email": "jane@gmail.com",
-      "passwordHash": "$2b$10$.pykibSiS4uauPdihMYGYOooyIChqbi1ha6OdW5N38Qn9c7wlEzQC",
-      "role": "employee",
-      "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500022839864?w=400&auto=format&fit=crop&q=80",
-      "phone": "+91 98765 43210",
-      "address": "Bengaluru, Karnataka",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "joiningDate": "2026-08-22",
-      "employmentStatus": "Active",
-      "emergencyContact": {
-        "name": "Primary Contact",
-        "relationship": "Family",
-        "phone": "+91 98765 00001"
-      },
-      "leaveBalances": {
-        "paid": 15,
-        "sick": 10,
-        "casual": 6,
-        "unpaid": 0
-      },
-      "createdAt": "2026-08-22T07:17:15.836Z"
-    },
-    {
-      "id": "usr_1787383241022_c7x0q",
-      "employeeId": "EMP-8466",
-      "name": "doe",
-      "email": "doe@gmail.com",
-      "passwordHash": "$2b$10$3K41U.778NMo5LaTlvfbwOk90tZHycY8eHDZTX4LsbCluB6uCmnaq",
-      "role": "employee",
-      "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500037666751?w=400&auto=format&fit=crop&q=80",
-      "phone": "+91 98765 43210",
-      "address": "Bengaluru, Karnataka",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "joiningDate": "2026-08-22",
-      "employmentStatus": "Active",
-      "emergencyContact": {
-        "name": "Primary Contact",
-        "relationship": "Family",
-        "phone": "+91 98765 00001"
-      },
-      "leaveBalances": {
-        "paid": 15,
-        "sick": 10,
-        "casual": 6,
-        "unpaid": 0
-      },
-      "createdAt": "2026-08-22T07:20:41.022Z"
-    },
-    {
-      "id": "usr_1787383670101_wg56w",
-      "employeeId": "EMP-6470",
-      "name": "hr",
-      "email": "hr@gmail.com",
-      "passwordHash": "$2b$10$rUEIe/4NI.iSKIDQNKcUOefuNSO2KhxX9egl.1b0fIojZNZvslMBO",
-      "role": "employee",
-      "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500021483481?w=400&auto=format&fit=crop&q=80",
-      "phone": "+91 98765 43210",
-      "address": "Bengaluru, Karnataka",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "joiningDate": "2026-08-22",
-      "employmentStatus": "Active",
-      "emergencyContact": {
-        "name": "Primary Contact",
-        "relationship": "Family",
-        "phone": "+91 98765 00001"
-      },
-      "leaveBalances": {
-        "paid": 15,
-        "sick": 10,
-        "casual": 6,
-        "unpaid": 0
-      },
-      "createdAt": "2026-08-22T07:27:50.101Z"
+      "createdAt": "2026-08-22T09:38:31.432Z"
     }
   ],
   "attendance": [],
   "leaves": [],
   "payroll": [
     {
-      "id": "pay_1787383643383",
-      "userId": "usr_1787383241022_c7x0q",
-      "employeeId": "EMP-8466",
-      "employeeName": "doe",
+      "id": "pay_1787391511433",
+      "userId": "usr_1787391511432_mqmr0",
+      "employeeId": "EMP-3420",
+      "employeeName": "admin",
       "department": "Engineering",
-      "designation": "Software Engineer",
-      "basicSalary": 8000,
+      "designation": " admin",
+      "basicSalary": 85000,
       "allowances": {
-        "housing": 1400,
-        "transport": 400,
-        "medical": 500,
-        "bonus": 500
-      },
-      "deductions": {
-        "tax": 1600,
-        "healthInsurance": 300,
-        "providentFund": 480,
-        "other": 0
-      },
-      "netSalary": 8420,
-      "payPeriod": "Current Month",
-      "status": "Paid",
-      "bankAccount": "•••• •••• •••• 9821",
-      "updatedAt": "2026-08-22T07:27:23.383Z"
-    },
-    {
-      "id": "pay_1787383670102",
-      "userId": "usr_1787383670101_wg56w",
-      "employeeId": "EMP-6470",
-      "employeeName": "hr",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "basicSalary": 65000,
-      "allowances": {
-        "housing": 26000,
+        "housing": 34000,
         "transport": 4000,
         "medical": 3000,
         "bonus": 5000
       },
       "deductions": {
-        "tax": 6500,
+        "tax": 8500,
         "healthInsurance": 1500,
         "providentFund": 3600,
         "other": 200
       },
-      "netSalary": 91200,
+      "netSalary": 117200,
       "payPeriod": "Current Period",
       "status": "Paid",
-      "bankAccount": "HDFC •••• 4946",
-      "updatedAt": "2026-08-22T06:42:19.225Z"
-    },
-    {
-      "id": "pay_1787382726483",
-      "userId": "usr_1787382726482_vhg2j",
-      "employeeId": "EMP-6956",
-      "employeeName": "suj",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "basicSalary": 65000,
-      "allowances": {
-        "housing": 26000,
-        "transport": 4000,
-        "medical": 3000,
-        "bonus": 5000
-      },
-      "deductions": {
-        "tax": 6500,
-        "healthInsurance": 1500,
-        "providentFund": 3600,
-        "other": 200
-      },
-      "netSalary": 91200,
-      "payPeriod": "Current Period",
-      "status": "Paid",
-      "bankAccount": "HDFC •••• 2936",
-      "updatedAt": "2026-08-22T07:12:06.483Z"
-    },
-    {
-      "id": "pay_1787384558909",
-      "userId": "usr_1787384558908_cgf6e",
-      "employeeId": "EMP-3371",
-      "employeeName": "jan",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "basicSalary": 65000,
-      "allowances": {
-        "housing": 26000,
-        "transport": 4000,
-        "medical": 3000,
-        "bonus": 5000
-      },
-      "deductions": {
-        "tax": 6500,
-        "healthInsurance": 1500,
-        "providentFund": 3600,
-        "other": 200
-      },
-      "netSalary": 91200,
-      "payPeriod": "Current Period",
-      "status": "Paid",
-      "bankAccount": "HDFC •••• 3453",
-      "updatedAt": "2026-08-22T07:42:38.909Z"
+      "bankAccount": "HDFC •••• 5066",
+      "updatedAt": "2026-08-22T09:38:31.433Z"
     }
   ],
   "notifications": [
     {
-      "id": "notif_1787384558922",
-      "userId": "usr_1787384558908_cgf6e",
+      "id": "notif_1787391511446",
+      "userId": "usr_1787391511432_mqmr0",
       "title": "Welcome to Dayflow!",
-      "message": "Welcome aboard jan. Your employee ID is EMP-3371.",
+      "message": "Welcome aboard admin. Your employee ID is EMP-3420.",
       "type": "system",
       "link": "/profile",
       "isRead": false,
-      "createdAt": "2026-08-22T07:42:38.922Z"
-    },
-    {
-      "id": "notif_1787382726483",
-      "userId": "usr_1787382726482_vhg2j",
-      "title": "Welcome to Dayflow!",
-      "message": "Welcome aboard suj. Your employee ID is EMP-6956.",
-      "type": "system",
-      "link": "/profile",
-      "isRead": true,
-      "createdAt": "2026-08-22T07:12:06.483Z"
-    },
-    {
-      "id": "notif_1787380939225",
-      "userId": "usr_1787380939225_bt5p2",
-      "title": "Welcome to Dayflow!",
-      "message": "Welcome aboard deepa. Your employee ID is EMP-3366.",
-      "type": "system",
-      "link": "/profile",
-      "isRead": false,
-      "createdAt": "2026-08-22T06:42:19.225Z"
-    },
-    {
-      "id": "notif_1787380830943",
-      "userId": "usr_1787380830942_nmkul",
-      "title": "Welcome to Dayflow!",
-      "message": "Welcome aboard veni. Your employee ID is EMP-6234.",
-      "type": "system",
-      "link": "/profile",
-      "isRead": false,
-      "createdAt": "2026-08-22T06:40:30.943Z"
-    },
-    {
-      "id": "notif_1787380601506",
-      "userId": "usr_1787380601505_l0w5h",
-      "title": "Welcome to Dayflow!",
-      "message": "Welcome aboard bindu. Your employee ID is EMP-5328.",
-      "type": "system",
-      "link": "/profile",
-      "isRead": false,
-      "createdAt": "2026-08-22T06:36:41.506Z"
-    },
-    {
-      "id": "notif_1787379390397",
-      "userId": "usr_admin_01",
-      "title": "New Leave Request Submitted",
-      "message": "mouni (Engineering) applied for 5 day(s) of Sick.",
-      "type": "leave",
-      "link": "/leaves",
-      "isRead": false,
-      "createdAt": "2026-08-22T06:16:30.397Z"
-    },
-    {
-      "id": "notif_1787378854953",
-      "userId": "usr_1787378854952_g3bfp",
-      "title": "Welcome to Dayflow!",
-      "message": "Welcome aboard mouni. Your employee ID is EMP-3247.",
-      "type": "system",
-      "link": "/profile",
-      "isRead": true,
-      "createdAt": "2026-08-22T06:07:34.953Z"
+      "createdAt": "2026-08-22T09:38:31.446Z"
     }
   ],
   "documents": []

@@ -113,6 +113,46 @@ export const api = {
     return handleResponse(res);
   },
 
+  async getDocuments(): Promise<{ documents: DocumentItem[] }> {
+    const res = await fetch(`${BASE_URL}/documents`, {
+      headers: getAuthHeader()
+    });
+    return handleResponse(res);
+  },
+
+  async uploadDocument(data: { title: string; category: string; file: File }): Promise<{ document: DocumentItem }> {
+    const formData = new FormData();
+    formData.append('title', data.title);
+    formData.append('category', data.category);
+    formData.append('file', data.file);
+    const token = localStorage.getItem('dayflow_token');
+    const res = await fetch(`${BASE_URL}/documents`, {
+      method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: formData
+    });
+    return handleResponse(res);
+  },
+
+  async getDocumentFile(id: string): Promise<Blob> {
+    const res = await fetch(`${BASE_URL}/documents/${id}/file`, {
+      headers: getAuthHeader()
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.message || 'Unable to open document.');
+    }
+    return res.blob();
+  },
+
+  async deleteDocument(id: string): Promise<{ message: string }> {
+    const res = await fetch(`${BASE_URL}/documents/${id}`, {
+      method: 'DELETE',
+      headers: getAuthHeader()
+    });
+    return handleResponse(res);
+  },
+
   // Attendance
   async checkIn(notes?: string): Promise<{ message: string; record: AttendanceRecord }> {
     const res = await fetch(`${BASE_URL}/attendance/check-in`, {
