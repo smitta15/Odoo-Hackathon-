@@ -29,14 +29,14 @@
       "createdAt": "2026-01-01T00:00:00.000Z"
     },
     {
-      "id": "usr_1787378854952_g3bfp",
-      "employeeId": "EMP-3247",
-      "name": "mouni",
-      "email": "mounishamaddali@gmail.com",
-      "passwordHash": "$2b$10$lUFP0kxRG4h9dK8QfqFNbukSQfE1RSzuL/l2HB0FkpyAb4/L65Ltq",
+      "id": "usr_1787379491841_otz8q",
+      "employeeId": "EMP-4572",
+      "name": "sujana",
+      "email": "sujana@gmail.com",
+      "passwordHash": "$2b$10$5s8CEAS5uC1KZucSmpfm6OQOZaFELoErV8qwJVNlPvRdCfGmbs2ya",
       "role": "employee",
       "emailVerified": true,
-      "profilePicture": "data:image/jpeg;base64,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",
+      "profilePicture": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop&q=80",
       "phone": "+91 98765 43210",
       "address": "Bengaluru, Karnataka",
       "department": "Engineering",
@@ -54,17 +54,17 @@
         "casual": 6,
         "unpaid": 0
       },
-      "createdAt": "2026-08-22T06:07:34.952Z"
+      "createdAt": "2026-08-22T06:18:11.841Z"
     },
     {
-      "id": "usr_1787380601505_l0w5h",
-      "employeeId": "EMP-5328",
-      "name": "bindu",
-      "email": "bindu@gmail.com",
-      "passwordHash": "$2b$10$KBqCnmsn6KHS3XGI32Dlne9/vCWt2T3yXkvY1pLjMg672YZi3Sg0S",
+      "id": "usr_1787382566888_tkgwv",
+      "employeeId": "EMP-9393",
+      "name": "suji",
+      "email": "haii@gmail.com",
+      "passwordHash": "$2b$10$a8oiO6t5L2J6j9YAj9FMvuaMk0R6lyv1BFa5Fk6uNApMcLDQyEFE.",
       "role": "employee",
       "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500020589986?w=400&auto=format&fit=crop&q=80",
+      "profilePicture": "https://images.unsplash.com/photo-1500020020230?w=400&auto=format&fit=crop&q=80",
       "phone": "+91 98765 43210",
       "address": "Bengaluru, Karnataka",
       "department": "Engineering",
@@ -82,45 +82,17 @@
         "casual": 6,
         "unpaid": 0
       },
-      "createdAt": "2026-08-22T06:36:41.505Z"
+      "createdAt": "2026-08-22T07:09:26.888Z"
     },
     {
-      "id": "usr_1787380830942_nmkul",
-      "employeeId": "EMP-6234",
-      "name": "veni",
-      "email": "veni@gmail.com",
-      "passwordHash": "$2b$10$ZUp3pqUSmnwkg.TkFu/7zOr9eg6rthoZi1cLfcdgiomCiyv7dUpjG",
+      "id": "usr_1787382620208_knptg",
+      "employeeId": "EMP-5803",
+      "name": "mo",
+      "email": "mo@gmail.com",
+      "passwordHash": "$2b$10$8zso2gkiSGPFH71/ebk0v.EhEL/Vy3WsaPfoyq3h1LihsDnQ3efpu",
       "role": "employee",
       "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500047447811?w=400&auto=format&fit=crop&q=80",
-      "phone": "+91 98765 43210",
-      "address": "Bengaluru, Karnataka",
-      "department": "Engineering",
-      "designation": "Ml engineer",
-      "joiningDate": "2026-08-22",
-      "employmentStatus": "Active",
-      "emergencyContact": {
-        "name": "Primary Contact",
-        "relationship": "Family",
-        "phone": "+91 98765 00001"
-      },
-      "leaveBalances": {
-        "paid": 15,
-        "sick": 10,
-        "casual": 6,
-        "unpaid": 0
-      },
-      "createdAt": "2026-08-22T06:40:30.942Z"
-    },
-    {
-      "id": "usr_1787380939225_bt5p2",
-      "employeeId": "EMP-3366",
-      "name": "deepa",
-      "email": "deepa@gamil.com",
-      "passwordHash": "$2b$10$OmVuteoSIeQZbnbVFsHCJumlTRnOu9wK6RTb43brCRE9xgK0jNDUG",
-      "role": "employee",
-      "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500004168790?w=400&auto=format&fit=crop&q=80",
+      "profilePicture": "https://images.unsplash.com/photo-1500026468930?w=400&auto=format&fit=crop&q=80",
       "phone": "+91 98765 43210",
       "address": "Bengaluru, Karnataka",
       "department": "Engineering",
@@ -138,48 +110,183 @@
         "casual": 6,
         "unpaid": 0
       },
-      "createdAt": "2026-08-22T06:42:19.225Z"
-    }
-  ],
-  "attendance": [
+      "createdAt": "2026-08-22T07:10:20.208Z"
+    },
     {
-      "id": "att_1787379455087",
-      "userId": "usr_1787378854952_g3bfp",
-      "employeeId": "EMP-3247",
-      "employeeName": "mouni",
+      "id": "usr_1787382766310_er52n",
+      "employeeId": "EMP-3022",
+      "name": "haiii",
+      "email": "haiii@gmail.com",
+      "passwordHash": "$2b$10$e.A5q82C1S1nY8YentFCludpfBXfZyi7ic61IAhBtpf/TTQzbMGtq",
+      "role": "employee",
+      "emailVerified": true,
+      "profilePicture": "https://images.unsplash.com/photo-1500043903784?w=400&auto=format&fit=crop&q=80",
+      "phone": "+91 98765 43210",
+      "address": "Bengaluru, Karnataka",
       "department": "Engineering",
-      "date": "2026-08-22",
-      "checkIn": "11:47:35",
-      "checkOut": null,
-      "workingHours": 0,
-      "status": "Late",
-      "notes": "Checked in after 09:30 AM",
-      "createdAt": "2026-08-22T06:17:35.087Z"
-    }
-  ],
-  "leaves": [
+      "designation": "Software Engineer",
+      "joiningDate": "2026-08-22",
+      "employmentStatus": "Active",
+      "emergencyContact": {
+        "name": "Primary Contact",
+        "relationship": "Family",
+        "phone": "+91 98765 00001"
+      },
+      "leaveBalances": {
+        "paid": 15,
+        "sick": 10,
+        "casual": 6,
+        "unpaid": 0
+      },
+      "createdAt": "2026-08-22T07:12:46.310Z"
+    },
     {
-      "id": "lev_1787379390396",
-      "userId": "usr_1787378854952_g3bfp",
-      "employeeId": "EMP-3247",
-      "employeeName": "mouni",
+      "id": "usr_1787382987968_9dxdf",
+      "employeeId": "EMP-7767",
+      "name": "de",
+      "email": "de@gmail.com",
+      "passwordHash": "$2b$10$8AEHSZQDYsKpLkDT73c9tOjmP9Q66E6effuHBu.6oENZvEOPZ7FyK",
+      "role": "employee",
+      "emailVerified": true,
+      "profilePicture": "https://images.unsplash.com/photo-1500004120979?w=400&auto=format&fit=crop&q=80",
+      "phone": "+91 98765 43210",
+      "address": "Bengaluru, Karnataka",
       "department": "Engineering",
-      "leaveType": "Sick",
-      "startDate": "2026-08-23",
-      "endDate": "2026-08-27",
-      "numberOfDays": 5,
-      "remarks": "health issues",
-      "status": "Pending",
-      "createdAt": "2026-08-22T06:16:30.396Z",
-      "updatedAt": "2026-08-22T06:16:30.396Z"
+      "designation": "Software Engineer",
+      "joiningDate": "2026-08-22",
+      "employmentStatus": "Active",
+      "emergencyContact": {
+        "name": "Primary Contact",
+        "relationship": "Family",
+        "phone": "+91 98765 00001"
+      },
+      "leaveBalances": {
+        "paid": 15,
+        "sick": 10,
+        "casual": 6,
+        "unpaid": 0
+      },
+      "createdAt": "2026-08-22T07:16:27.968Z"
+    },
+    {
+      "id": "usr_1787383035836_4abfs",
+      "employeeId": "EMP-2073",
+      "name": "jane",
+      "email": "jane@gmail.com",
+      "passwordHash": "$2b$10$.pykibSiS4uauPdihMYGYOooyIChqbi1ha6OdW5N38Qn9c7wlEzQC",
+      "role": "employee",
+      "emailVerified": true,
+      "profilePicture": "https://images.unsplash.com/photo-1500022839864?w=400&auto=format&fit=crop&q=80",
+      "phone": "+91 98765 43210",
+      "address": "Bengaluru, Karnataka",
+      "department": "Engineering",
+      "designation": "Software Engineer",
+      "joiningDate": "2026-08-22",
+      "employmentStatus": "Active",
+      "emergencyContact": {
+        "name": "Primary Contact",
+        "relationship": "Family",
+        "phone": "+91 98765 00001"
+      },
+      "leaveBalances": {
+        "paid": 15,
+        "sick": 10,
+        "casual": 6,
+        "unpaid": 0
+      },
+      "createdAt": "2026-08-22T07:17:15.836Z"
+    },
+    {
+      "id": "usr_1787383241022_c7x0q",
+      "employeeId": "EMP-8466",
+      "name": "doe",
+      "email": "doe@gmail.com",
+      "passwordHash": "$2b$10$3K41U.778NMo5LaTlvfbwOk90tZHycY8eHDZTX4LsbCluB6uCmnaq",
+      "role": "employee",
+      "emailVerified": true,
+      "profilePicture": "https://images.unsplash.com/photo-1500037666751?w=400&auto=format&fit=crop&q=80",
+      "phone": "+91 98765 43210",
+      "address": "Bengaluru, Karnataka",
+      "department": "Engineering",
+      "designation": "Software Engineer",
+      "joiningDate": "2026-08-22",
+      "employmentStatus": "Active",
+      "emergencyContact": {
+        "name": "Primary Contact",
+        "relationship": "Family",
+        "phone": "+91 98765 00001"
+      },
+      "leaveBalances": {
+        "paid": 15,
+        "sick": 10,
+        "casual": 6,
+        "unpaid": 0
+      },
+      "createdAt": "2026-08-22T07:20:41.022Z"
+    },
+    {
+      "id": "usr_1787383670101_wg56w",
+      "employeeId": "EMP-6470",
+      "name": "hr",
+      "email": "hr@gmail.com",
+      "passwordHash": "$2b$10$rUEIe/4NI.iSKIDQNKcUOefuNSO2KhxX9egl.1b0fIojZNZvslMBO",
+      "role": "employee",
+      "emailVerified": true,
+      "profilePicture": "https://images.unsplash.com/photo-1500021483481?w=400&auto=format&fit=crop&q=80",
+      "phone": "+91 98765 43210",
+      "address": "Bengaluru, Karnataka",
+      "department": "Engineering",
+      "designation": "Software Engineer",
+      "joiningDate": "2026-08-22",
+      "employmentStatus": "Active",
+      "emergencyContact": {
+        "name": "Primary Contact",
+        "relationship": "Family",
+        "phone": "+91 98765 00001"
+      },
+      "leaveBalances": {
+        "paid": 15,
+        "sick": 10,
+        "casual": 6,
+        "unpaid": 0
+      },
+      "createdAt": "2026-08-22T07:27:50.101Z"
     }
   ],
+  "attendance": [],
+  "leaves": [],
   "payroll": [
     {
-      "id": "pay_1787378854952",
-      "userId": "usr_1787378854952_g3bfp",
-      "employeeId": "EMP-3247",
-      "employeeName": "mouni",
+      "id": "pay_1787383643383",
+      "userId": "usr_1787383241022_c7x0q",
+      "employeeId": "EMP-8466",
+      "employeeName": "doe",
+      "department": "Engineering",
+      "designation": "Software Engineer",
+      "basicSalary": 8000,
+      "allowances": {
+        "housing": 1400,
+        "transport": 400,
+        "medical": 500,
+        "bonus": 500
+      },
+      "deductions": {
+        "tax": 1600,
+        "healthInsurance": 300,
+        "providentFund": 480,
+        "other": 0
+      },
+      "netSalary": 8420,
+      "payPeriod": "Current Month",
+      "status": "Paid",
+      "bankAccount": "•••• •••• •••• 9821",
+      "updatedAt": "2026-08-22T07:27:23.383Z"
+    },
+    {
+      "id": "pay_1787383670102",
+      "userId": "usr_1787383670101_wg56w",
+      "employeeId": "EMP-6470",
+      "employeeName": "hr",
       "department": "Engineering",
       "designation": "Software Engineer",
       "basicSalary": 65000,
@@ -198,138 +305,20 @@
       "netSalary": 91200,
       "payPeriod": "Current Period",
       "status": "Paid",
-      "bankAccount": "HDFC •••• 2465",
-      "updatedAt": "2026-08-22T06:07:34.953Z"
-    },
-    {
-      "id": "pay_1787380601505",
-      "userId": "usr_1787380601505_l0w5h",
-      "employeeId": "EMP-5328",
-      "employeeName": "bindu",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "basicSalary": 65000,
-      "allowances": {
-        "housing": 26000,
-        "transport": 4000,
-        "medical": 3000,
-        "bonus": 5000
-      },
-      "deductions": {
-        "tax": 6500,
-        "healthInsurance": 1500,
-        "providentFund": 3600,
-        "other": 200
-      },
-      "netSalary": 91200,
-      "payPeriod": "Current Period",
-      "status": "Paid",
-      "bankAccount": "HDFC •••• 5165",
-      "updatedAt": "2026-08-22T06:36:41.505Z"
-    },
-    {
-      "id": "pay_1787380830943",
-      "userId": "usr_1787380830942_nmkul",
-      "employeeId": "EMP-6234",
-      "employeeName": "veni",
-      "department": "Engineering",
-      "designation": "Ml engineer",
-      "basicSalary": 65000,
-      "allowances": {
-        "housing": 26000,
-        "transport": 4000,
-        "medical": 3000,
-        "bonus": 5000
-      },
-      "deductions": {
-        "tax": 6500,
-        "healthInsurance": 1500,
-        "providentFund": 3600,
-        "other": 200
-      },
-      "netSalary": 91200,
-      "payPeriod": "Current Period",
-      "status": "Paid",
-      "bankAccount": "HDFC •••• 8955",
-      "updatedAt": "2026-08-22T06:40:30.943Z"
-    },
-    {
-      "id": "pay_1787380939225",
-      "userId": "usr_1787380939225_bt5p2",
-      "employeeId": "EMP-3366",
-      "employeeName": "deepa",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "basicSalary": 65000,
-      "allowances": {
-        "housing": 26000,
-        "transport": 4000,
-        "medical": 3000,
-        "bonus": 5000
-      },
-      "deductions": {
-        "tax": 6500,
-        "healthInsurance": 1500,
-        "providentFund": 3600,
-        "other": 200
-      },
-      "netSalary": 91200,
-      "payPeriod": "Current Period",
-      "status": "Paid",
-      "bankAccount": "HDFC •••• 4946",
-      "updatedAt": "2026-08-22T06:42:19.225Z"
+      "bankAccount": "HDFC •••• 7753",
+      "updatedAt": "2026-08-22T07:27:50.102Z"
     }
   ],
   "notifications": [
     {
-      "id": "notif_1787380939225",
-      "userId": "usr_1787380939225_bt5p2",
+      "id": "notif_1787383670102",
+      "userId": "usr_1787383670101_wg56w",
       "title": "Welcome to Dayflow!",
-      "message": "Welcome aboard deepa. Your employee ID is EMP-3366.",
+      "message": "Welcome aboard hr. Your employee ID is EMP-6470.",
       "type": "system",
       "link": "/profile",
       "isRead": false,
-      "createdAt": "2026-08-22T06:42:19.225Z"
-    },
-    {
-      "id": "notif_1787380830943",
-      "userId": "usr_1787380830942_nmkul",
-      "title": "Welcome to Dayflow!",
-      "message": "Welcome aboard veni. Your employee ID is EMP-6234.",
-      "type": "system",
-      "link": "/profile",
-      "isRead": false,
-      "createdAt": "2026-08-22T06:40:30.943Z"
-    },
-    {
-      "id": "notif_1787380601506",
-      "userId": "usr_1787380601505_l0w5h",
-      "title": "Welcome to Dayflow!",
-      "message": "Welcome aboard bindu. Your employee ID is EMP-5328.",
-      "type": "system",
-      "link": "/profile",
-      "isRead": false,
-      "createdAt": "2026-08-22T06:36:41.506Z"
-    },
-    {
-      "id": "notif_1787379390397",
-      "userId": "usr_admin_01",
-      "title": "New Leave Request Submitted",
-      "message": "mouni (Engineering) applied for 5 day(s) of Sick.",
-      "type": "leave",
-      "link": "/leaves",
-      "isRead": false,
-      "createdAt": "2026-08-22T06:16:30.397Z"
-    },
-    {
-      "id": "notif_1787378854953",
-      "userId": "usr_1787378854952_g3bfp",
-      "title": "Welcome to Dayflow!",
-      "message": "Welcome aboard mouni. Your employee ID is EMP-3247.",
-      "type": "system",
-      "link": "/profile",
-      "isRead": true,
-      "createdAt": "2026-08-22T06:07:34.953Z"
+      "createdAt": "2026-08-22T07:27:50.102Z"
     }
   ],
   "documents": []

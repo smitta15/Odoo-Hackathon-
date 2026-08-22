@@ -109,6 +109,7 @@ export interface DocumentItem {
   fileSize: string;
   uploadedAt: string;
   status: 'Verified' | 'Pending Review';
+  fileUrl?: string;
 }
 
 export interface DashboardStats {

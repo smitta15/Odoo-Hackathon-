@@ -17,7 +17,8 @@ import {
   Lock,
   Camera,
   Image as ImageIcon,
-  Trash2
+  Trash2,
+  Eye
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { PayrollRecord, DocumentItem, User as UserType } from '../types';
@@ -33,7 +34,12 @@ export const ProfilePage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const documentInputRef = useRef<HTMLInputElement>(null);
   const [imageFileName, setImageFileName] = useState<string | null>(null);
+  const [selectedDocumentFile, setSelectedDocumentFile] = useState<File | null>(null);
+  const [documentUploadError, setDocumentUploadError] = useState<string | null>(null);
+  const [isDragActive, setIsDragActive] = useState(false);
+  const MAX_DOCUMENT_FILE_SIZE = 10 * 1024 * 1024;
 
   // Form State
   const [formData, setFormData] = useState({
@@ -141,25 +147,97 @@ export const ProfilePage: React.FC = () => {
     }
   };
 
+  const formatFileSize = (bytes: number) => {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  };
+
+  const validatePdfDocument = (file: File | null | undefined) => {
+    if (!file) {
+      return 'Please select a PDF document.';
+    }
+
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    if (!isPdf) {
+      return 'Only PDF files are allowed.';
+    }
+
+    if (file.size > MAX_DOCUMENT_FILE_SIZE) {
+      return 'Selected PDF exceeds the 10MB limit. Please choose a smaller file.';
+    }
+
+    return null;
+  };
+
+  const handleDocumentFileSelection = (file: File | null | undefined) => {
+    const validationError = validatePdfDocument(file);
+    if (validationError) {
+      setSelectedDocumentFile(null);
+      setDocumentUploadError(validationError);
+      if (documentInputRef.current) {
+        documentInputRef.current.value = '';
+      }
+      return;
+    }
+
+    setSelectedDocumentFile(file ?? null);
+    setDocumentUploadError(null);
+  };
+
+  const handleDocumentInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    handleDocumentFileSelection(file);
+  };
+
+  const handleDocumentDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragActive(false);
+    handleDocumentFileSelection(e.dataTransfer.files?.[0]);
+  };
+
+  const handleViewDocument = (doc: DocumentItem) => {
+    if (!doc.fileUrl) {
+      setToastMsg(`No viewable file is available for "${doc.title}".`);
+      setTimeout(() => setToastMsg(null), 3000);
+      return;
+    }
+
+    window.open(doc.fileUrl, '_blank', 'noopener,noreferrer');
+  };
+
   const handleUploadDocument = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!docTitle) return;
+    if (!docTitle || !selectedDocumentFile || !user) return;
 
+    const validationError = validatePdfDocument(selectedDocumentFile);
+    if (validationError) {
+      setDocumentUploadError(validationError);
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(selectedDocumentFile);
     const newDoc: DocumentItem = {
       id: `doc_${Date.now()}`,
-      userId: user!.id,
-      employeeId: user!.employeeId,
+      userId: user.id,
+      employeeId: user.employeeId,
       title: docTitle,
       category: docCategory,
-      fileName: `${docTitle.replace(/\s+/g, '_')}.pdf`,
-      fileSize: '1.2 MB',
+      fileName: selectedDocumentFile.name,
+      fileSize: formatFileSize(selectedDocumentFile.size),
       uploadedAt: new Date().toISOString().split('T')[0],
-      status: 'Verified'
+      status: 'Verified',
+      fileUrl: previewUrl
     };
 
-    setDocuments([newDoc, ...documents]);
+    setDocuments((prev) => [newDoc, ...prev]);
     setShowUploadModal(false);
     setDocTitle('');
+    setSelectedDocumentFile(null);
+    setDocumentUploadError(null);
+    if (documentInputRef.current) {
+      documentInputRef.current.value = '';
+    }
     setToastMsg(`Document "${docTitle}" uploaded and recorded.`);
     setTimeout(() => setToastMsg(null), 3500);
   };
@@ -182,6 +260,16 @@ export const ProfilePage: React.FC = () => {
         accept="image/*"
         className="hidden"
         id="file-input-profile-local"
+      />
+
+      <input
+        type="file"
+        ref={documentInputRef}
+        onChange={handleDocumentInputChange}
+        accept="application/pdf"
+        aria-label="Choose a PDF document to upload"
+        className="hidden"
+        id="file-input-document-upload"
       />
 
       {toastMsg && (
@@ -631,9 +719,20 @@ export const ProfilePage: React.FC = () => {
                         <p className="text-[10px] text-slate-400">{doc.category} • {doc.fileSize} • {doc.uploadedAt}</p>
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 shrink-0">
-                      {doc.status}
-                    </span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                        {doc.status}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleViewDocument(doc)}
+                        aria-label={`View ${doc.title}`}
+                        className="inline-flex items-center gap-1 text-[10px] font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        View
+                      </button>
+                    </div>
                   </div>
                 ))
               )}
@@ -679,23 +778,74 @@ export const ProfilePage: React.FC = () => {
             </select>
           </div>
 
-          <div className="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-indigo-400 transition-colors cursor-pointer bg-slate-50/50">
-            <UploadCloud className="w-8 h-8 text-indigo-500 mx-auto mb-2" />
-            <span className="font-semibold text-slate-700 block">Click or Drag PDF Document</span>
-            <span className="text-[11px] text-slate-400 mt-1 block">Maximum upload file size 10MB</span>
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => documentInputRef.current?.click()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                documentInputRef.current?.click();
+              }
+            }}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDragActive(true);
+            }}
+            onDragEnter={(e) => {
+              e.preventDefault();
+              setIsDragActive(true);
+            }}
+            onDragLeave={(e) => {
+              e.preventDefault();
+              setIsDragActive(false);
+            }}
+            onDrop={handleDocumentDrop}
+            aria-label="Upload a PDF document"
+            className={`border-2 border-dashed rounded-xl p-5 text-center transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${isDragActive ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-200 bg-slate-50/50 hover:border-indigo-400 hover:bg-indigo-50/40'}`}
+          >
+            {selectedDocumentFile ? (
+              <div className="flex items-center justify-center gap-3 text-left">
+                <div className="p-2 rounded-xl bg-emerald-100 text-emerald-600">
+                  <FileCheck2 className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="font-semibold text-slate-800">Selected PDF</p>
+                  <p className="text-[11px] text-slate-500 truncate">{selectedDocumentFile.name}</p>
+                  <p className="text-[10px] text-slate-400">{formatFileSize(selectedDocumentFile.size)} • PDF</p>
+                </div>
+              </div>
+            ) : (
+              <>
+                <UploadCloud className="w-8 h-8 text-indigo-500 mx-auto mb-2" />
+                <span className="font-semibold text-slate-700 block">Click or Drag PDF Document</span>
+                <span className="text-[11px] text-slate-400 mt-1 block">Maximum upload file size 10MB</span>
+              </>
+            )}
+            {documentUploadError && (
+              <p role="alert" className="mt-2 text-[11px] text-rose-600 font-medium">{documentUploadError}</p>
+            )}
           </div>
 
           <div className="flex items-center justify-end gap-2 pt-2">
             <button
               type="button"
-              onClick={() => setShowUploadModal(false)}
+              onClick={() => {
+                setShowUploadModal(false);
+                setSelectedDocumentFile(null);
+                setDocumentUploadError(null);
+                if (documentInputRef.current) {
+                  documentInputRef.current.value = '';
+                }
+              }}
               className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-medium cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-xs cursor-pointer"
+              disabled={!selectedDocumentFile || !!documentUploadError}
+              className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold shadow-xs cursor-pointer"
             >
               Save Document
             </button>
