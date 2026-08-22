@@ -22,10 +22,12 @@ import { Modal } from '../components/Modal';
 
 export const LeavePage: React.FC = () => {
   const { user, isAdmin, updateCurrentUser } = useAuth();
-  const [leaves, setLeaves] = useState<LeaveRequest[]>([]);
+  const [allLeaves, setAllLeaves] = useState<LeaveRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('All');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  const normalizeLeaveStatus = (value?: string) => value?.trim().toLowerCase();
 
   // Apply Leave Modal
   const [showApplyModal, setShowApplyModal] = useState(false);
@@ -52,13 +54,13 @@ export const LeavePage: React.FC = () => {
     try {
       setLoading(true);
       if (isAdmin) {
-        const res = await api.getAllLeaves({
-          status: statusFilter !== 'All' ? statusFilter : undefined
-        });
-        setLeaves(res.leaves || []);
+        const res = await api.getAllLeaves();
+        const nextLeaves = res.leaves || [];
+        setAllLeaves(nextLeaves);
       } else {
         const res = await api.getMyLeaves();
-        setLeaves(res.leaves || []);
+        const nextLeaves = res.leaves || [];
+        setAllLeaves(nextLeaves);
         if (res.leaveBalances && user) {
           updateCurrentUser({ ...user, leaveBalances: res.leaveBalances });
         }
@@ -171,9 +173,23 @@ export const LeavePage: React.FC = () => {
     }
   };
 
-  const pendingCount = leaves.filter(l => l.status === 'Pending').length;
-  const approvedCount = leaves.filter(l => l.status === 'Approved').length;
-  const cancelledCount = leaves.filter(l => l.status === 'Cancelled').length;
+  const allCount = allLeaves.length;
+  const pendingCount = allLeaves.filter((l) => l.status === 'Pending').length;
+  const approvedCount = allLeaves.filter((l) => l.status === 'Approved').length;
+  const cancelledCount = allLeaves.filter((l) => l.status === 'Cancelled').length;
+  const rejectedCount = allLeaves.filter((l) => l.status === 'Rejected').length;
+  const statusCounts: Record<string, number> = {
+    All: allCount,
+    Pending: pendingCount,
+    Approved: approvedCount,
+    Cancelled: cancelledCount,
+    Rejected: rejectedCount
+  };
+
+  const displayedLeaves =
+    statusFilter === 'All'
+      ? allLeaves
+      : allLeaves.filter((leave) => normalizeLeaveStatus(leave.status) === normalizeLeaveStatus(statusFilter));
 
   return (
     <div className="space-y-6">
@@ -261,7 +277,7 @@ export const LeavePage: React.FC = () => {
           <StatCard
             id="stat-admin-total-leaves"
             title="Total Applications"
-            value={leaves.length}
+            value={allCount}
             subtitle="All logged records"
             icon={FileText}
             color="slate"
@@ -282,12 +298,7 @@ export const LeavePage: React.FC = () => {
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
-            {st}{' '}
-            {st === 'Pending' && pendingCount > 0
-              ? `(${pendingCount})`
-              : st === 'Cancelled' && cancelledCount > 0
-              ? `(${cancelledCount})`
-              : ''}
+            {st} ({statusCounts[st] ?? 0})
           </button>
         ))}
       </div>
@@ -302,7 +313,7 @@ export const LeavePage: React.FC = () => {
             <p className="text-xs text-slate-400">Complete audit trail of all requested dates and supervisor notes</p>
           </div>
           <span className="text-xs font-mono text-slate-400">
-            {leaves.length} applications
+            {displayedLeaves.length} applications
           </span>
         </div>
 
@@ -327,14 +338,14 @@ export const LeavePage: React.FC = () => {
                     Loading leave applications...
                   </td>
                 </tr>
-              ) : leaves.length === 0 ? (
+              ) : displayedLeaves.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-8 text-center text-slate-400">
                     No leave requests found for this filter.
                   </td>
                 </tr>
               ) : (
-                leaves.map((l) => {
+                displayedLeaves.map((l) => {
                   const canCancel = !isAdmin && (l.status === 'Pending' || l.status === 'Approved');
 
                   return (
