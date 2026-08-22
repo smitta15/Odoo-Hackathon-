@@ -87,6 +87,7 @@ export interface IPayroll {
   };
   netSalary: number;
   payPeriod: string; // e.g. "August 2026"
+  effectiveDate?: string;
   status: 'Paid' | 'Processing' | 'Pending';
   paymentDate?: string;
   bankAccount: string;

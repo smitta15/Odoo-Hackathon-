@@ -38,9 +38,11 @@ export const signup = async (req: Request, res: Response) => {
       });
     }
 
-    const generatedEmpId = employeeId && employeeId.trim() !== '' 
-      ? employeeId.toUpperCase() 
-      : `EMP-${Math.floor(1000 + Math.random() * 9000)}`;
+    const generatedEmpId = accountRole === 'admin'
+      ? ''
+      : employeeId && employeeId.trim() !== ''
+        ? employeeId.toUpperCase()
+        : `EMP-${Math.floor(1000 + Math.random() * 9000)}`;
 
     const salt = bcrypt.genSaltSync(10);
     const passwordHash = bcrypt.hashSync(password, salt);
@@ -56,8 +58,8 @@ export const signup = async (req: Request, res: Response) => {
       profilePicture: `https://images.unsplash.com/photo-${1500000000000 + Math.floor(Math.random() * 50000000)}?w=400&auto=format&fit=crop&q=80`,
       phone: phone || '+91 98765 43210',
       address: address || 'Bengaluru, Karnataka',
-      department: department || 'Engineering',
-      designation: designation || (accountRole === 'admin' ? 'HR Specialist' : 'Software Engineer'),
+      department: accountRole === 'admin' ? '' : department || 'Engineering',
+      designation: accountRole === 'admin' ? '' : designation || 'Software Engineer',
       joiningDate: new Date().toISOString().split('T')[0],
       employmentStatus: 'Active',
       emergencyContact: {

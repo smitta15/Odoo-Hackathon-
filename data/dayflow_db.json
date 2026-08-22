@@ -3,16 +3,16 @@
     {
       "id": "usr_admin_01",
       "employeeId": "EMP-1001",
-      "name": " sujana",
-      "email": "sujana@gmail.com",
-      "passwordHash": "$2b$10$aoXSWHgrZb3UXQGdJf86.OpM8t3wo8TLptkutAdgD.jDNdH7A6pk2",
+      "name": "HR Administrator",
+      "email": "admin@dayflow.com",
+      "passwordHash": "$2b$10$Uxdlf7D0tPfaX3KmfLaQ.uhiP08eLwxV1tlywij0B9ECo9YKNjYK6",
       "role": "admin",
       "emailVerified": true,
       "profilePicture": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80",
       "phone": "+91 98765 43210",
       "address": "Block 2A, Embassy TechVillage, Outer Ring Road, Bengaluru, Karnataka 560103",
-      "department": "Engineering",
-      "designation": " backend developer",
+      "department": "Human Resources",
+      "designation": "HR Administrator",
       "joiningDate": "2026-08-22",
       "employmentStatus": "Active",
       "emergencyContact": {
@@ -26,21 +26,21 @@
         "casual": 6,
         "unpaid": 0
       },
-      "createdAt": "2026-08-22T09:34:51.882Z"
+      "createdAt": "2026-08-22T11:02:00.382Z"
     },
     {
-      "id": "usr_1787391511432_mqmr0",
-      "employeeId": "EMP-3420",
-      "name": "admin",
+      "id": "usr_1787396587295_tdqq5",
+      "employeeId": "",
+      "name": "Admin",
       "email": "admin@gmail.com",
-      "passwordHash": "$2b$10$ZOKWRwgZhHg1i.5tRm7L7eTtX.qDJ.K67QPR/VlwtEYBinz8oWHMm",
+      "passwordHash": "$2b$10$YeeamdN06ti7Q9n1/JqdUeSjSE0Cqkl6NVD97w25.1yJ6zqfAlDte",
       "role": "admin",
       "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500041522557?w=400&auto=format&fit=crop&q=80",
+      "profilePicture": "https://images.unsplash.com/photo-1500032079309?w=400&auto=format&fit=crop&q=80",
       "phone": "+91 98765 43210",
       "address": "Bengaluru, Karnataka",
-      "department": "Engineering",
-      "designation": " admin",
+      "department": "",
+      "designation": "",
       "joiningDate": "2026-08-22",
       "employmentStatus": "Active",
       "emergencyContact": {
@@ -54,81 +54,19 @@
         "casual": 6,
         "unpaid": 0
       },
-      "createdAt": "2026-08-22T09:38:31.432Z"
-    },
-    {
-      "id": "usr_1787392211169_ada3m",
-      "employeeId": "EMP-6264",
-      "name": "mouni",
-      "email": "mouni@gmail.com",
-      "passwordHash": "$2b$10$ziCEHbP3va4okrrKCjOc8.d14YOa43HOFkf.6uGS2be2.LtwMMznS",
-      "role": "employee",
-      "emailVerified": true,
-      "profilePicture": "https://images.unsplash.com/photo-1500002256374?w=400&auto=format&fit=crop&q=80",
-      "phone": "+91 98765 43210",
-      "address": "Bengaluru, Karnataka",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "joiningDate": "2026-08-22",
-      "employmentStatus": "Active",
-      "emergencyContact": {
-        "name": "Primary Contact",
-        "relationship": "Family",
-        "phone": "+91 98765 00001"
-      },
-      "leaveBalances": {
-        "paid": 15,
-        "sick": 10,
-        "casual": 6,
-        "unpaid": 0
-      },
-      "createdAt": "2026-08-22T09:50:11.169Z"
+      "createdAt": "2026-08-22T11:03:07.295Z"
     }
   ],
-  "attendance": [
-    {
-      "id": "att_1787392306363",
-      "userId": "usr_1787391511432_mqmr0",
-      "employeeId": "EMP-3420",
-      "employeeName": "admin",
-      "department": "Engineering",
-      "date": "2026-08-22",
-      "checkIn": "15:21:46",
-      "checkOut": null,
-      "workingHours": 0,
-      "status": "Late",
-      "notes": "HR manual adjustment",
-      "createdAt": "2026-08-22T09:51:46.363Z"
-    }
-  ],
-  "leaves": [
-    {
-      "id": "lev_1787392470555",
-      "userId": "usr_1787392211169_ada3m",
-      "employeeId": "EMP-6264",
-      "employeeName": "mouni",
-      "department": "Engineering",
-      "leaveType": "Paid",
-      "startDate": "2026-08-25",
-      "endDate": "2026-08-30",
-      "numberOfDays": 6,
-      "remarks": "health issue",
-      "status": "Approved",
-      "createdAt": "2026-08-22T09:54:30.555Z",
-      "updatedAt": "2026-08-22T09:55:19.179Z",
-      "adminComment": "Approved by HR Operations team.",
-      "reviewedBy": "admin",
-      "reviewedAt": "2026-08-22T09:55:19.179Z"
-    }
-  ],
+  "attendance": [],
+  "leaves": [],
   "payroll": [
     {
-      "id": "pay_1787391511433",
-      "userId": "usr_1787391511432_mqmr0",
-      "employeeId": "EMP-3420",
-      "employeeName": "admin",
-      "department": "Engineering",
-      "designation": " admin",
+      "id": "pay_1787396587295",
+      "userId": "usr_1787396587295_tdqq5",
+      "employeeId": "",
+      "employeeName": "Admin",
+      "department": "",
+      "designation": "",
       "basicSalary": 85000,
       "allowances": {
         "housing": 34000,
@@ -145,76 +83,20 @@
       "netSalary": 117200,
       "payPeriod": "Current Period",
       "status": "Paid",
-      "bankAccount": "HDFC •••• 5066",
-      "updatedAt": "2026-08-22T09:38:31.433Z"
-    },
-    {
-      "id": "pay_1787392211170",
-      "userId": "usr_1787392211169_ada3m",
-      "employeeId": "EMP-6264",
-      "employeeName": "mouni",
-      "department": "Engineering",
-      "designation": "Software Engineer",
-      "basicSalary": 65000,
-      "allowances": {
-        "housing": 26000,
-        "transport": 4000,
-        "medical": 3000,
-        "bonus": 5000
-      },
-      "deductions": {
-        "tax": 6500,
-        "healthInsurance": 1500,
-        "providentFund": 3600,
-        "other": 200
-      },
-      "netSalary": 91200,
-      "payPeriod": "Current Period",
-      "status": "Paid",
-      "bankAccount": "HDFC •••• 6600",
-      "updatedAt": "2026-08-22T09:50:11.170Z"
+      "bankAccount": "HDFC •••• 3196",
+      "updatedAt": "2026-08-22T11:03:07.296Z"
     }
   ],
   "notifications": [
     {
-      "id": "notif_1787392519180",
-      "userId": "usr_1787392211169_ada3m",
-      "title": "Leave Request Approved! ✅",
-      "message": "Your Paid (2026-08-25 to 2026-08-30) was approved by admin. Comment: Approved by HR Operations team.",
-      "type": "leave",
-      "link": "/leaves",
-      "isRead": false,
-      "createdAt": "2026-08-22T09:55:19.180Z"
-    },
-    {
-      "id": "notif_1787392470556",
-      "userId": "usr_admin_01",
-      "title": "New Leave Request Submitted",
-      "message": "mouni (Engineering) applied for 6 day(s) of Paid.",
-      "type": "leave",
-      "link": "/leaves",
-      "isRead": false,
-      "createdAt": "2026-08-22T09:54:30.556Z"
-    },
-    {
-      "id": "notif_1787392211170",
-      "userId": "usr_1787392211169_ada3m",
+      "id": "notif_1787396587296",
+      "userId": "usr_1787396587295_tdqq5",
       "title": "Welcome to Dayflow!",
-      "message": "Welcome aboard mouni. Your employee ID is EMP-6264.",
+      "message": "Welcome aboard Admin. Your employee ID is .",
       "type": "system",
       "link": "/profile",
       "isRead": false,
-      "createdAt": "2026-08-22T09:50:11.170Z"
-    },
-    {
-      "id": "notif_1787391511446",
-      "userId": "usr_1787391511432_mqmr0",
-      "title": "Welcome to Dayflow!",
-      "message": "Welcome aboard admin. Your employee ID is EMP-3420.",
-      "type": "system",
-      "link": "/profile",
-      "isRead": false,
-      "createdAt": "2026-08-22T09:38:31.446Z"
+      "createdAt": "2026-08-22T11:03:07.296Z"
     }
   ],
   "documents": []

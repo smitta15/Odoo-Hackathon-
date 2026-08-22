@@ -82,6 +82,7 @@ export interface PayrollRecord {
   };
   netSalary: number;
   payPeriod: string;
+  effectiveDate?: string;
   status: 'Paid' | 'Processing' | 'Pending';
   paymentDate?: string;
   bankAccount: string;

@@ -13,7 +13,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { PayrollRecord } from '../types';
+import { PayrollRecord, User } from '../types';
 import { api } from '../services/api';
 import { StatCard } from '../components/StatCard';
 import { StatusBadge } from '../components/StatusBadge';
@@ -23,6 +23,7 @@ import { Modal } from '../components/Modal';
 export const PayrollPage: React.FC = () => {
   const { user, isAdmin } = useAuth();
   const [payrollRecords, setPayrollRecords] = useState<PayrollRecord[]>([]);
+  const [employees, setEmployees] = useState<User[]>([]);
   const [myPayroll, setMyPayroll] = useState<PayrollRecord | null>(null);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -32,6 +33,7 @@ export const PayrollPage: React.FC = () => {
 
   // Edit Payroll Modal State (Admin)
   const [editingPayroll, setEditingPayroll] = useState<PayrollRecord | null>(null);
+  const [salaryEmployee, setSalaryEmployee] = useState<User | null>(null);
   const [editForm, setEditForm] = useState({
     basicSalary: 0,
     housing: 0,
@@ -43,6 +45,7 @@ export const PayrollPage: React.FC = () => {
     providentFund: 0,
     other: 0,
     status: 'Paid'
+    ,effectiveDate: new Date().toISOString().split('T')[0]
   });
   const [savingSalary, setSavingSalary] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -51,8 +54,9 @@ export const PayrollPage: React.FC = () => {
     try {
       setLoading(true);
       if (isAdmin) {
-        const res = await api.getAllPayroll();
+        const [res, employeeRes] = await Promise.all([api.getAllPayroll(), api.getEmployees()]);
         setPayrollRecords(res.payrolls || []);
+        setEmployees(employeeRes.employees.filter((employee) => employee.role === 'employee'));
       } else {
         const res = await api.getMyPayroll();
         setMyPayroll(res.payroll || null);
@@ -69,6 +73,7 @@ export const PayrollPage: React.FC = () => {
   }, [isAdmin]);
 
   const handleOpenEditPayroll = (rec: PayrollRecord) => {
+    setSalaryEmployee(null);
     setEditingPayroll(rec);
     setEditForm({
       basicSalary: rec.basicSalary,
@@ -81,15 +86,24 @@ export const PayrollPage: React.FC = () => {
       providentFund: rec.deductions.providentFund || 0,
       other: rec.deductions.other || 0,
       status: rec.status
+      ,effectiveDate: rec.effectiveDate || new Date().toISOString().split('T')[0]
     });
+  };
+
+  const handleOpenAddSalary = (employee: User) => {
+    setEditingPayroll(null);
+    setSalaryEmployee(employee);
+    setEditForm({ basicSalary: 0, housing: 0, transport: 0, medical: 0, bonus: 0, tax: 0, healthInsurance: 0, providentFund: 0, other: 0, status: 'Paid', effectiveDate: new Date().toISOString().split('T')[0] });
   };
 
   const handleSaveSalaryStructure = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editingPayroll) return;
+    if (!editingPayroll && !salaryEmployee) return;
     setSavingSalary(true);
     try {
-      await api.updatePayroll(editingPayroll.id, {
+      const targetEmployeeId = editingPayroll?.userId || salaryEmployee?.id;
+      if (!targetEmployeeId) return;
+      await api.updatePayroll(targetEmployeeId, {
         basicSalary: Number(editForm.basicSalary),
         allowances: {
           housing: Number(editForm.housing),
@@ -103,10 +117,12 @@ export const PayrollPage: React.FC = () => {
           providentFund: Number(editForm.providentFund),
           other: Number(editForm.other)
         },
-        status: editForm.status as any
+        status: editForm.status as any,
+        effectiveDate: editForm.effectiveDate
       });
       setEditingPayroll(null);
-      setToastMsg(`Salary updated for ${editingPayroll.employeeName}.`);
+      setSalaryEmployee(null);
+      setToastMsg(`Salary saved for ${editingPayroll?.employeeName || salaryEmployee?.name}.`);
       loadPayroll();
     } catch (err: any) {
       alert(err.message || 'Failed to update salary');
@@ -124,6 +140,8 @@ export const PayrollPage: React.FC = () => {
       p.department?.toLowerCase().includes(searchTerm.toLowerCase())
     );
   });
+
+  const employeesWithoutSalary = employees.filter((employee) => !payrollRecords.some((record) => record.userId === employee.id || record.employeeId === employee.employeeId));
 
   const totalCompanyPayroll = payrollRecords.reduce((acc, curr) => acc + curr.netSalary, 0);
   const totalTaxWithheld = payrollRecords.reduce((acc, curr) => acc + (curr.deductions.tax || 0), 0);
@@ -348,6 +366,23 @@ export const PayrollPage: React.FC = () => {
             />
           </div>
 
+          {employeesWithoutSalary.length > 0 && (
+            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-3">
+              <div>
+                <h3 className="font-bold text-sm text-amber-900">Salary Not Configured</h3>
+                <p className="text-xs text-amber-700">{employeesWithoutSalary.length} employee{employeesWithoutSalary.length === 1 ? '' : 's'} need a salary structure.</p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                {employeesWithoutSalary.map((employee) => (
+                  <div key={employee.id} className="flex items-center justify-between rounded-xl bg-white border border-amber-100 px-3 py-2">
+                    <div><p className="text-xs font-semibold text-slate-900">{employee.name}</p><p className="text-[10px] text-slate-400">{employee.employeeId} • {employee.department}</p></div>
+                    <button onClick={() => handleOpenAddSalary(employee)} className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-indigo-700"><Plus className="h-3 w-3" />Set Salary</button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
             <div className="p-5 border-b border-slate-100 flex items-center justify-between">
               <div>
@@ -383,7 +418,7 @@ export const PayrollPage: React.FC = () => {
                   ) : filteredPayroll.length === 0 ? (
                     <tr>
                       <td colSpan={8} className="py-8 text-center text-slate-400">
-                        No records match query.
+                        {employees.length > 0 ? 'No salary structures match this query.' : 'No employee accounts are available.'}
                       </td>
                     </tr>
                   ) : (
@@ -448,13 +483,14 @@ export const PayrollPage: React.FC = () => {
 
       {/* Edit Salary Modal (Admin) */}
       <Modal
-        isOpen={!!editingPayroll}
-        onClose={() => setEditingPayroll(null)}
-        title="Edit Salary Structure"
-        subtitle={`Adjust monthly remuneration components for ${editingPayroll?.employeeName}`}
+        isOpen={!!editingPayroll || !!salaryEmployee}
+        onClose={() => { setEditingPayroll(null); setSalaryEmployee(null); }}
+        title={editingPayroll ? 'Edit Salary Structure' : 'Add Salary Structure'}
+        subtitle={`Configure monthly remuneration components for ${editingPayroll?.employeeName || salaryEmployee?.name}`}
         maxWidth="lg"
       >
         <form onSubmit={handleSaveSalaryStructure} className="space-y-4 text-xs">
+          {salaryEmployee && <div className="rounded-xl border border-indigo-100 bg-indigo-50 px-3 py-2 text-indigo-900"><span className="font-semibold">Employee:</span> {salaryEmployee.name} <span className="font-mono text-[10px] text-indigo-600">({salaryEmployee.employeeId})</span></div>}
           <div>
             <label className="block font-bold text-slate-900 mb-1">Basic Monthly Salary (₹ INR) *</label>
             <input
@@ -465,6 +501,11 @@ export const PayrollPage: React.FC = () => {
               onChange={(e) => setEditForm({ ...editForm, basicSalary: Number(e.target.value) })}
               className="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-sm font-semibold"
             />
+          </div>
+
+          <div>
+            <label className="block font-bold text-slate-900 mb-1">Effective Date *</label>
+            <input id="input-salary-effective-date" type="date" required value={editForm.effectiveDate} onChange={(e) => setEditForm({ ...editForm, effectiveDate: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-slate-200" />
           </div>
 
           {/* Allowances Subgrid */}
