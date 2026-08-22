@@ -1,0 +1,37 @@
+{
+  "users": [
+    {
+      "id": "usr_admin_01",
+      "employeeId": "EMP-1001",
+      "name": "HR Administrator",
+      "email": "admin@dayflow.com",
+      "passwordHash": "$2a$10$w8T0M4B0j04wYjF/uUj39ee0bFp/P4WfFqP7L9dZk3xO6Q1.x2g3m",
+      "role": "admin",
+      "emailVerified": true,
+      "profilePicture": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80",
+      "phone": "+1 (555) 234-8901",
+      "address": "Corporate Headquarters, San Francisco, CA",
+      "department": "Human Resources",
+      "designation": "HR Administrator",
+      "joiningDate": "2026-01-01",
+      "employmentStatus": "Active",
+      "emergencyContact": {
+        "name": "Emergency Contact",
+        "relationship": "Primary",
+        "phone": "+1 (555) 000-0000"
+      },
+      "leaveBalances": {
+        "paid": 20,
+        "sick": 10,
+        "casual": 6,
+        "unpaid": 0
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "attendance": [],
+  "leaves": [],
+  "payroll": [],
+  "notifications": [],
+  "documents": []
+}

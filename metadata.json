@@ -1,0 +1,6 @@
+{
+  "name": "Dayflow — Human Resource Management System",
+  "description": "A full-stack Human Resource Management System (HRMS) featuring role-based access for Employees and HR Admins, live attendance tracking, leave approval workflows, payroll structures, in-app notifications, and comprehensive HR analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
