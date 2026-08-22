@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { User } from '../types';
 import { api } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 import { StatusBadge } from '../components/StatusBadge';
 import { Modal } from '../components/Modal';
 
@@ -28,6 +29,7 @@ interface EmployeesPageProps {
 }
 
 export const EmployeesPage: React.FC<EmployeesPageProps> = ({ onSelectEmployee, onNavigate }) => {
+  const { logout } = useAuth();
   const [employees, setEmployees] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -123,9 +125,12 @@ export const EmployeesPage: React.FC<EmployeesPageProps> = ({ onSelectEmployee, 
     e.preventDefault();
     try {
       await api.createEmployee(newEmpData);
+      sessionStorage.setItem('dayflow_pending_login', JSON.stringify({
+        email: newEmpData.email,
+        password: newEmpData.password || 'employee123'
+      }));
       setShowAddModal(false);
-      setToastMsg(`New employee ${newEmpData.name} registered.`);
-      loadEmployees();
+      logout();
     } catch (err: any) {
       alert(err.message || 'Failed to create');
     } finally {

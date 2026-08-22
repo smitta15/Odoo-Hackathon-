@@ -58,10 +58,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const signup = async (formData: any) => {
-    const res = await api.signup(formData);
-    localStorage.setItem('dayflow_token', res.token);
-    setToken(res.token);
-    setUser(res.user);
+    await api.signup(formData);
   };
 
   const logout = () => {

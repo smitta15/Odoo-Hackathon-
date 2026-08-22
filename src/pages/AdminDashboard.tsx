@@ -41,7 +41,7 @@ interface AdminDashboardProps {
 }
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) => {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [weeklyAttendance, setWeeklyAttendance] = useState<any[]>([]);
   const [deptDistribution, setDeptDistribution] = useState<any[]>([]);
@@ -62,6 +62,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
   const [newEmpData, setNewEmpData] = useState({
     name: '',
     email: '',
+    password: '',
     department: 'Engineering',
     designation: 'Software Engineer',
     basicSalary: 75000,
@@ -121,9 +122,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
     e.preventDefault();
     try {
       await api.createEmployee(newEmpData);
+      sessionStorage.setItem('dayflow_pending_login', JSON.stringify({
+        email: newEmpData.email,
+        password: newEmpData.password || 'employee123'
+      }));
       setShowAddEmpModal(false);
-      setToastMsg(`New employee ${newEmpData.name} registered successfully!`);
-      loadData();
+      logout();
     } catch (err: any) {
       alert(err.message || 'Failed to create employee');
     }

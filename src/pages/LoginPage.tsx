@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ShieldCheck,
   Briefcase,
@@ -30,6 +30,22 @@ export const LoginPage: React.FC = () => {
   // Sign In Form State
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
+
+  useEffect(() => {
+    const pendingCredentials = sessionStorage.getItem('dayflow_pending_login');
+    if (!pendingCredentials) return;
+
+    try {
+      const credentials = JSON.parse(pendingCredentials) as { email?: string; password?: string };
+      setLoginEmail(credentials.email || '');
+      setLoginPassword(credentials.password || '');
+      setSuccessMsg('Employee registered successfully. Please sign in with the credentials below.');
+    } catch {
+      sessionStorage.removeItem('dayflow_pending_login');
+    }
+
+    sessionStorage.removeItem('dayflow_pending_login');
+  }, []);
 
   // Sign Up Form State
   const [signupData, setSignupData] = useState({
@@ -71,7 +87,10 @@ export const LoginPage: React.FC = () => {
     setLoading(true);
     try {
       await signup(signupData);
-      setSuccessMsg('Account created successfully! Redirecting...');
+      setLoginEmail(signupData.email);
+      setLoginPassword(signupData.password);
+      setIsSignUp(false);
+      setSuccessMsg('Account created successfully. Please sign in.');
     } catch (err: any) {
       setError(err.message || 'Registration failed. Please try again.');
     } finally {
